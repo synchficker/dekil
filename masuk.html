@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akun MPC — dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+  <meta name="robots" content="noindex">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#21409A"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="masuk">
+<main class="container page-wrap">
+  <nav class="breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Akun MPC</span></nav>
+  <section class="band" style="--accent:#21409A">
+    <div class="band-row"><div>
+      <div class="ch-eyebrow">dekil.io MPC</div>
+      <h1 id="authHead">Masuk ke Akun</h1>
+      <p>Satu akun untuk menyimpan klip, mengikuti kanal dan penulis, serta mengelola komentar. Sesi demo disimpan di perangkatmu saja.</p>
+    </div></div>
+  </section>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-tabs" id="authTabs">
+        <button data-t="masuk">Masuk</button><button data-t="daftar">Daftar</button><button data-t="profil">Profil</button>
+      </div>
+
+      <form id="formMasuk" novalidate>
+        <div class="f-field"><label for="mEmail">Email</label><input id="mEmail" type="email" placeholder="nama@email.com" autocomplete="email"></div>
+        <div class="f-field"><label for="mPass">Kata sandi</label><input id="mPass" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password"></div>
+        <p class="f-err" id="mErr"></p>
+        <button class="btn-primary" type="submit">Masuk</button>
+        <p class="modal-foot">Belum punya akun? <a href="#" data-goto="daftar">Daftar sekarang</a></p>
+      </form>
+
+      <form id="formDaftar" novalidate hidden>
+        <div class="f-field"><label for="dName">Nama lengkap</label><input id="dName" type="text" placeholder="Nama kamu" autocomplete="name"></div>
+        <div class="f-field"><label for="dEmail">Email</label><input id="dEmail" type="email" placeholder="nama@email.com" autocomplete="email"></div>
+        <div class="f-field"><label for="dPass">Kata sandi</label><input id="dPass" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password"></div>
+        <div class="f-field"><label for="dPass2">Ulangi kata sandi</label><input id="dPass2" type="password" placeholder="Ketik ulang" autocomplete="new-password"></div>
+        <div class="f-field"><label>Warna avatar</label><div class="swatches" id="dSwatch"></div></div>
+        <p class="f-err" id="dErr"></p>
+        <button class="btn-primary" type="submit">Buat Akun</button>
+      </form>
+
+      <div id="boxProfil" hidden>
+        <div class="lst-head" style="margin-bottom:16px">
+          <span class="lst-ava" id="pAva"></span>
+          <div><div style="font:900 20px 'Nunito',sans-serif" id="pHead"></div><div style="font-size:13px;color:var(--text-soft)" id="pMail"></div></div>
+        </div>
+        <div class="prof-stats" id="pStats"></div>
+        <form id="formProfil" novalidate>
+          <div class="f-field"><label for="pName">Nama tampilan</label><input id="pName" type="text"></div>
+          <div class="f-field"><label>Warna avatar</label><div class="swatches" id="pSwatch"></div></div>
+          <p class="f-err" id="pErr"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-primary" type="submit" style="flex:1">Simpan Perubahan</button>
+            <button class="btn-reset" type="button" id="pLogout">Keluar</button>
+          </div>
+        </form>
+        <div class="widget" style="margin-top:22px"><h3 class="widget-title">Klip Tersimpan</h3><div class="saved-mini v-scroll" id="pSaved"></div></div>
+        <div class="widget"><h3 class="widget-title">Pencarian Tersimpan</h3><div class="saved-mini v-scroll" id="pSearch"></div></div>
+      </div>
+    </div>
+
+    <aside class="auth-side">
+      <h3>Kenapa punya akun MPC?</h3>
+      <ul>
+        <li>✅ <span><b>Simpan klip &amp; artikel</b> untuk ditonton dan dibaca nanti.</span></li>
+        <li>🔔 <span><b>Ikuti kanal, topik, dan penulis</b> favoritmu.</span></li>
+        <li>💬 <span><b>Komentar tersinkron</b> dengan nama tampilanmu.</span></li>
+        <li>🗂️ <span><b>Tampilan peringkat tersimpan</b> bisa dibuka kapan saja.</span></li>
+        <li>🔒 <span><b>Mode demo:</b> tidak ada data dikirim ke server mana pun.</span></li>
+      </ul>
+      <div class="doc-form" style="margin-top:18px">
+        <p style="font-size:13px;line-height:1.6;color:var(--text-soft)">Akun demo dibuat otomatis saat kamu mendaftar. Gunakan email apa pun yang valid formatnya — tidak ada verifikasi.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/masuk.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

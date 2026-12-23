@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penulis — dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#21409A"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="penulis" data-mode="penulis">
+<main class="container page-wrap">
+  <nav class="breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><a href="penulis.html">Penulis</a><span class="sep">›</span><span id="lstCrumb"></span></nav>
+  <section class="band" style="--accent:#00875a">
+    <div class="band-row">
+      <div class="lst-head"><span class="lst-ava" id="lstAva"></span><div><div class="ch-eyebrow">Profil Penulis</div><h1 id="lstTitle"></h1><p id="lstSub"></p>
+        <div class="band-stats" id="lstStats"></div></div></div>
+      <div class="band-side"><button class="btn-ch" id="lstFollow">Ikuti Penulis</button></div>
+    </div>
+  </section>
+  <div class="ctrl" style="position:static">
+    <div class="ctrl-row" style="border-top:0;padding-top:0">
+      <span class="ctrl-label">Urutkan</span>
+      <div class="seg" id="lstSort"><button data-s="new">Terbaru</button><button data-s="pop">Terpopuler</button><button data-s="old">Terlama</button></div>
+      <div class="field-inline grow"><label class="ctrl-label" for="lstQ">Saring</label><input class="sel" id="lstQ" placeholder="Ketik judul…"></div>
+      <div class="ctrl-right"><button class="btn-reset sm" id="lstReset">Reset</button></div>
+    </div>
+  </div>
+  <div class="page-grid">
+    <div>
+      <p class="list-info" id="lstInfo"></p>
+      <div id="lstList"></div>
+      <div class="empty" id="lstEmpty" hidden><div class="emo">✍️</div><h3>Belum ada karya pada filter ini</h3><p>Hapus kata kunci atau pilih penulis lain.</p><button class="btn-reset" id="lstReset2">Reset</button></div>
+      <div class="load-wrap"><button class="btn-load" id="lstMore">Muat lebih banyak</button></div>
+    </div>
+    <aside class="page-side">
+      <div class="widget"><h3 class="widget-title">Penulis Lain</h3><div class="cloud" id="lstCloud"></div></div>
+      <div class="widget"><h3 class="widget-title">Topik Andalan</h3><div class="cloud" id="lstRelated"></div></div>
+      <div class="ad-box ad-300">ADVERTISEMENT</div>
+    </aside>
+  </div>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/listing.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

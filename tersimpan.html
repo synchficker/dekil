@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tersimpan — dekil.io</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:site_name" content="dekil.io">
+  <meta name="theme-color" content="#21409A">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css"><link rel="stylesheet" href="css/simpan.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="tersimpan">
+<main class="container page-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Tersimpan</span></nav>
+  <h1 class="sv-title">Tersimpan</h1>
+  <p class="sv-lead">Artikel, riwayat baca, video, dan pencarianmu. Semua data hanya tersimpan di browser ini.</p>
+  <div class="sv-bar">
+    <div class="seg" id="svTabs" role="tablist" aria-label="Jenis simpanan"></div>
+    <div class="sv-actions"><button type="button" class="btn-reset sm" id="svExport">Ekspor JSON</button><button type="button" class="btn-reset sm" id="svClear">Hapus semua</button></div>
+  </div>
+  <p class="list-info" id="svInfo" aria-live="polite"></p>
+  <div id="svList" role="tabpanel"></div>
+  <div class="empty" id="svEmpty" hidden></div>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/berita.js"></script><script src="js/simpan.js"></script><script src="js/tersimpan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

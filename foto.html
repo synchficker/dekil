@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto — Galeri | dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+
+<meta name="description" content="Galeri foto dekil.io dengan lightbox, filmstrip, slideshow, dan zoom.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b2d90">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="foto">
+<main class="container page-wrap">
+  <nav class="breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Foto</span></nav>
+  <section class="band" style="--accent:#5b2d90">
+    <div class="band-row"><div>
+      <div class="ch-eyebrow">dekilFoto · Ruang Visual</div>
+      <h1>Galeri Foto Pilihan</h1>
+      <p>Buka album untuk melihat bingkai demi bingkai: navigasi keyboard, filmstrip, zoom, slideshow berkecepatan adjustable, dan unduh bingkai aktif.</p>
+      <div class="band-stats"><div><b id="fStat1">0</b><span>ALBUM</span></div><div><b id="fStat2">0</b><span>BINGKAI</span></div><div><b id="fStat3">0</b><span>DILIHAT</span></div></div>
+    </div></div>
+  </section>
+
+  <div class="ctrl" style="position:static">
+    <div class="ctrl-row" style="border-top:0;padding-top:0">
+      <div class="field-inline"><label class="ctrl-label" for="fCh">Kanal</label><select class="sel" id="fCh"></select></div>
+      <div class="field-inline"><label class="ctrl-label" for="fSort">Urutkan</label><select class="sel" id="fSort"><option value="new">Terbaru</option><option value="pop">Terpopuler</option><option value="most">Bingkai terbanyak</option></select></div>
+      <span class="ctrl-label">Kerapatan</span>
+      <div class="seg" id="fDensity"><button data-d="cozy">Longgar</button><button data-d="normal">Normal</button><button data-d="dense">Rapat</button></div>
+      <div class="field-inline grow"><label class="ctrl-label" for="fQ">Saring</label><input class="sel" id="fQ" placeholder="Ketik judul album…"></div>
+      <div class="ctrl-right"><button class="btn-reset sm" id="fReset">Reset</button></div>
+    </div>
+  </div>
+  <p class="list-info" id="fInfo"></p>
+  <div class="f-grid" id="fGrid"></div>
+  <div class="empty" id="fEmpty" hidden><div class="emo">🖼️</div><h3>Tidak ada album yang cocok</h3><p>Coba kanal lain atau hapus kata kunci penyaring.</p><button class="btn-reset" id="fReset2">Reset Filter</button></div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Penampil foto">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">1 / 1</span>
+    <h3 id="lbAlbum"></h3>
+    <button class="lb-btn" id="lbPlay">▶ Slideshow</button>
+    <select id="lbSpeed" aria-label="Kecepatan slideshow"><option value="4000">Lambat</option><option value="2500" selected>Normal</option><option value="1200">Cepat</option></select>
+    <button class="lb-btn" id="lbDown">⭳ Unduh</button>
+    <button class="lb-btn" id="lbClose" aria-label="Tutup">✕ Tutup</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="lb-bottom">
+    <div class="lb-tools">
+      <label>Zoom <input type="range" id="lbZoom" min="100" max="260" value="100"><span id="lbZoomVal">100%</span></label>
+      <span style="font-size:11.5px;opacity:.75">← → pindah bingkai · Esc tutup · Spasi slideshow</span>
+    </div>
+    <p class="lb-cap" id="lbCap"></p>
+    <div class="strip" id="lbStrip"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/foto.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

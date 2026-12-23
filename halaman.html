@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tentang — dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#21409A"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="halaman">
+<main class="container page-wrap">
+  <nav class="breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span id="docCrumb"></span></nav>
+  <section class="band" style="--accent:#00838f">
+    <div class="band-row"><div><div class="ch-eyebrow">Tentang Situs</div><h1 id="docHead"></h1><p id="docLead"></p></div></div>
+  </section>
+  <div class="doc-grid">
+    <nav class="doc-nav v-scroll" id="docNav" aria-label="Navigasi dokumen"></nav>
+    <div>
+      <div class="doc-body" id="docBody"></div>
+      <form class="doc-form" id="docForm" hidden novalidate>
+        <h3 style="font-size:17px;font-weight:900;margin-bottom:14px" id="docFormTitle">Kirim Pesan</h3>
+        <div class="f-field"><label for="cName">Nama</label><input id="cName" type="text" placeholder="Nama kamu"></div>
+        <div class="f-field"><label for="cMail">Email</label><input id="cMail" type="email" placeholder="nama@email.com"></div>
+        <div class="f-field"><label for="cSub">Perihal</label><select id="cSub"><option>Umum</option><option>Koreksi berita</option><option>Kerja sama iklan</option><option>Lamaran kerja</option><option>Aduan teknis</option></select></div>
+        <div class="f-field"><label for="cMsg">Pesan</label><textarea id="cMsg" rows="5" placeholder="Tulis pesanmu…"></textarea></div>
+        <p class="f-err" id="cErr"></p>
+        <button class="btn-primary" type="submit">Kirim Pesan</button>
+        <p class="f-ok" id="cOk" hidden></p>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/halaman.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

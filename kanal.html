@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanal — dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+
+  <meta name="description" content="Berita pilihan per kanal dari dekil.io.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321409A'/%3E%3Ctext x='32' y='44' font-size='38' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+
+  <div class="framebar" id="framebar">
+    <div class="container framebar-inner">
+      <div class="fb-menu" id="burgerBtn" role="button" tabindex="0" aria-label="Buka menu">
+        <span class="fb-burger"><span></span><span></span><span></span></span>
+        <span class="fb-menu-text">MENU</span>
+      </div>
+      <div class="fb-search" id="fbSearch">
+        <div class="fb-search-box">
+          <input type="text" id="searchInput" class="fb-search-input" placeholder="Cari berita" autocomplete="off" aria-label="Cari berita">
+          <button class="fb-search-btn" id="searchBtn" aria-label="Cari">
+            <svg width="60" height="35" viewBox="0 0 60 35" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 0C7.835 0 0 7.835 0 17.5S7.835 35 17.5 35H42.5C52.165 35 60 27.165 60 17.5S52.165 0 42.5 0H17.5Z" fill="#21409A"/><path d="M33.755 20.255h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99 1.49-1.49-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="#fff"/></svg>
+          </button>
+        </div>
+        <div class="fb-search-dropdown" id="searchDropdown">
+          <div class="fb-search-form">
+            <div class="fb-search-box fb-search-box--big">
+              <input type="text" id="searchInputBig" class="fb-search-input" placeholder="Cari berita" autocomplete="off">
+              <button class="fb-search-btn" id="searchBtnBig" aria-label="Cari">
+                <svg width="60" height="35" viewBox="0 0 60 35" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 0C7.835 0 0 7.835 0 17.5S7.835 35 17.5 35H42.5C52.165 35 60 27.165 60 17.5S52.165 0 42.5 0H17.5Z" fill="#21409A"/><path d="M33.755 20.255h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99 1.49-1.49-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="#fff"/></svg>
+              </button>
+            </div>
+            <button class="fb-cancel" id="searchCancel">Cancel</button>
+          </div>
+          <div class="fb-search-content">
+            <div class="fb-sec" id="secSuggest" hidden>
+              <div class="fb-sec-title">Saran judul</div>
+              <ol class="fb-list" id="suggestList"></ol>
+            </div>
+            <div class="fb-sec" id="secTrend">
+              <div class="fb-sec-title">Yang sedang ramai dicari
+                <svg viewBox="0 0 24 24" width="13" height="15" fill="#f7941d"><path d="M12 2s5 4.5 5 9.5a5 5 0 0 1-10 0c0-1.5.5-3 1.5-4.5C9 8.5 10 9 10.5 9 10 6.5 11 4 12 2z"/></svg>
+              </div>
+              <ol class="fb-list" id="trendList"></ol>
+            </div>
+            <div class="fb-sec" id="secRecent">
+              <div class="fb-sec-title">Terakhir yang dicari <button class="fb-clear" id="clearRecent">Hapus</button></div>
+              <ol class="fb-list" id="recentList"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fb-user">
+        <a href="#" class="fb-btn" id="registerBtn">Daftar MPC</a>
+        <button class="fb-btn blue" id="loginBtn">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <div class="header-right">
+        <div class="header-datetime"><span id="dateNow"></span><span id="clockNow"></span></div>
+        <a href="#" class="live-link" data-demo><span class="dot"></span> Live TV</a>
+        <a href="#" class="hide-mobile link-plain" data-demo>Kirim Tulisan</a>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti mode gelap/terang">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" id="mainNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" id="navLogo" aria-label="dekil.io — beranda" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <button class="nav-arrow" id="navPrev" aria-label="Geser kiri"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="nav-list" id="navList"></div>
+      <button class="nav-arrow" id="navNext" aria-label="Geser kanan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+
+  <main class="container page-wrap">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <section class="ch-band" id="chBand">
+      <div class="ch-band-inner">
+        <div>
+          <div class="ch-eyebrow">Kanal Berita</div>
+          <h1 class="ch-name" id="chName"></h1>
+          <p class="ch-desc" id="chDesc"></p>
+          <div class="ch-stats">
+            <div class="ch-stat"><b id="chStat1">0</b><span>ARTIKEL</span></div>
+            <div class="ch-stat"><b id="chStat2">0</b><span>DIBACA HARI INI</span></div>
+            <div class="ch-stat"><b id="chStat3">0</b><span>KOMENTAR</span></div>
+          </div>
+        </div>
+        <div class="ch-actions">
+          <button class="btn-ch" id="chFollow">Ikuti Kanal</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ctrl">
+      <div class="chips-row" id="subChips"></div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Urutkan</span>
+        <div class="seg" id="sortSeg">
+          <button data-sort="new">Terbaru</button>
+          <button data-sort="pop">Terpopuler</button>
+          <button data-sort="old">Terlama</button>
+        </div>
+        <span class="ctrl-label">Jenis</span>
+        <div class="seg" id="typeSeg">
+          <button data-type="all">Semua</button>
+          <button data-type="b">Berita</button>
+          <button data-type="v">Video</button>
+          <button data-type="f">Foto</button>
+        </div>
+        <div class="ctrl-right">
+          <span class="ctrl-label">Tampilan</span>
+          <div class="view-toggle" id="viewToggle">
+            <button data-view="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <button data-view="grid" aria-label="Tampilan grid"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-grid">
+      <div>
+        <section class="feat" id="featWrap"></section>
+        <p class="list-info" id="listInfo"></p>
+        <div class="skeleton" id="skeleton">
+          <div class="sk-item"><div class="sk-body"><div class="sk-line"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-thumb"></div></div>
+          <div class="sk-item"><div class="sk-body"><div class="sk-line"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-thumb"></div></div>
+          <div class="sk-item"><div class="sk-body"><div class="sk-line"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-thumb"></div></div>
+        </div>
+        <div id="listWrap"></div>
+        <div class="empty" id="emptyState" hidden>
+          <div class="emo">🗂️</div>
+          <h3>Belum ada konten di filter ini</h3>
+          <p>Coba ubah subkanal, jenis konten, atau urutan untuk melihat artikel lain.</p>
+          <button class="btn-reset" id="resetFilters">Reset Filter</button>
+        </div>
+        <div class="sentinel" id="sentinel"></div>
+        <div class="load-wrap"><button class="btn-load" id="loadMore">Muat Lebih Banyak</button></div>
+      </div>
+
+      <aside class="page-side">
+        <div class="ad-box ad-300">ADVERTISEMENT</div>
+        <div class="widget">
+          <h3 class="widget-title">Terpopuler di Kanal</h3>
+          <div id="sidePop"></div>
+        </div>
+        <div class="widget">
+          <h3 class="widget-title">Tag Kanal</h3>
+          <div class="tags" id="sideTags"></div>
+        </div>
+        <div class="widget">
+          <h3 class="widget-title">Kanal Lain</h3>
+          <div class="side-channels" id="sideChannels"></div>
+        </div>
+        <div class="sticky-ad"><div class="ad-box ad-300x600">ADVERTISEMENT</div></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      </div>
+      <div class="footer-col"><h4>Kategori</h4><a href="kanal.html?ch=dekilNews">dekilNews</a><a href="kanal.html?ch=dekilFinance">dekilFinance</a><a href="kanal.html?ch=dekilHot">dekilHot</a><a href="kanal.html?ch=dekilInet">dekilInet</a><a href="kanal.html?ch=dekilSport">dekilSport</a></div>
+      <div class="footer-col"><h4>Layanan</h4><a href="#" data-demo>For Your Business</a><a href="#" data-demo>Pasang Mata</a><a href="#" data-demo>adsmart</a><a href="#" data-demo>dekilEvent</a></div>
+      <div class="footer-col"><h4>Dekil Network</h4><a href="#" data-demo>CNN Indonesia</a><a href="#" data-demo>CNBC Indonesia</a><a href="#" data-demo>Hai Bunda</a><a href="#" data-demo>Beautynesia</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="legal-links"><a href="#" data-demo>Redaksi</a><a href="#" data-demo>Pedoman Media Siber</a><a href="#" data-demo>Karir</a><a href="#" data-demo>Info Iklan</a><a href="#" data-demo>Privacy Policy</a></div>
+        <p>Copyright © <span id="yearNow">2026</span> dekil.io. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu lengkap">
+    <div class="drawer-head">
+      <span class="logo logo-sm"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></span>
+      <button class="icon-btn" id="drawerClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <h4>dekil.io</h4>
+      <div class="drawer-links"><a href="index.html">Beranda</a><a href="#" data-demo>Terpopuler</a><a href="#" data-demo>Live TV</a></div>
+      <h4>Kategori Berita</h4>
+      <div class="drawer-links two" id="drawerChannels"></div>
+      <h4>Daerah</h4>
+      <div class="drawer-links two" id="drawerRegions"></div>
+    </div>
+  </aside>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="modalClose" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="logo logo-sm"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></span>
+      <h3>Masuk</h3>
+      <p class="modal-sub">Nikmati pengalaman membaca berita lebih nyaman.</p>
+      <form id="loginForm">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Kata sandi" required>
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+      <div class="modal-divider"><span>atau</span></div>
+      <button class="btn-social" id="googleBtn">Lanjutkan dengan Google</button>
+      <p class="modal-foot">Belum punya akun? <a href="#" data-demo>Daftar</a></p>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/chrome.js"></script>
+  <script src="js/kanal.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

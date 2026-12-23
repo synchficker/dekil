@@ -1,0 +1,46 @@
+/* ===== Pengalaman membaca: tampilan baca, bacakan artikel, kartu kutipan ===== */
+.article-body { line-height: var(--rd-lh, 1.78); max-width: var(--rd-w, none); }
+.rd-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.rd-btn, .rd-opt, .rd-pbtn, .qc-act { font: 700 13px 'Roboto', sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.rd-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; }
+.rd-btn:hover, .rd-opt:hover, .rd-pbtn:hover { border-color: var(--channel); }
+.rd-btn[aria-pressed="true"], .rd-btn[aria-expanded="true"], .rd-opt[aria-pressed="true"], .qc-act.main { background: var(--channel); border-color: var(--channel); color: #fff; }
+.rd-btn:focus-visible, .rd-opt:focus-visible, .rd-pbtn:focus-visible, .qc-btn:focus-visible, .qc-act:focus-visible, .rd-player select:focus-visible { outline: 3px solid var(--brand-orange, #f59e0b); outline-offset: 2px; }
+.rd-panel { margin: 8px 0 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-soft); display: grid; gap: 12px; }
+.rd-panel[hidden], .rd-player[hidden] { display: none; }
+.rd-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.rd-group > span { flex: 0 0 96px; font-size: 12.5px; font-weight: 700; color: var(--text-soft); }
+.rd-opt { min-height: 36px; padding: 0 13px; }
+.rd-reset { justify-self: start; background: none; border: 0; color: var(--text-soft); font: 600 12.5px 'Roboto', sans-serif; text-decoration: underline; cursor: pointer; padding: 8px 0; }
+
+/* Mode fokus & tema */
+body.rd-serif .article-body, body.rd-serif .article-lead { font-family: 'Merriweather', Georgia, serif; }
+body.rd-focus .reader-grid { grid-template-columns: minmax(0, 1fr); }
+body.rd-focus .reader-side, body.rd-focus .inline-ad, body.rd-focus .share-rail, body.rd-focus .ad-box { display: none; }
+body.rd-focus .reader { max-width: var(--rd-w, 720px); margin-inline: auto; }
+body.rd-sepia { --bg: #f4ecd8; --bg-soft: #eadfc4; --text: #3b2f20; --text-soft: #6b5a43; --border: #d9c9a5; background: #f4ecd8; color: #3b2f20; }
+
+/* Penanda paragraf yang sedang dibacakan */
+.tts-now { background: rgba(33, 64, 154, .12); box-shadow: -8px 0 0 rgba(33, 64, 154, .12), 8px 0 0 rgba(33, 64, 154, .12); border-radius: 4px; }
+@supports (background: color-mix(in srgb, red 10%, transparent)) {
+  .tts-now { background: color-mix(in srgb, var(--channel) 14%, transparent); box-shadow: -8px 0 0 color-mix(in srgb, var(--channel) 14%, transparent), 8px 0 0 color-mix(in srgb, var(--channel) 14%, transparent); }
+}
+.rd-player { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 80; width: max-content; max-width: calc(100vw - 24px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+.rd-pbtn { min-width: 44px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; }
+.rd-pbtn.stop { background: #c62828; border-color: #c62828; color: #fff; }
+.rd-player select { min-height: 44px; max-width: 160px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: 600 13px 'Roboto', sans-serif; padding: 0 8px; }
+.rd-status { font-size: 12.5px; font-weight: 700; color: var(--text-soft); min-width: 92px; text-align: center; }
+@media (max-width: 767px) { .rd-player { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } .rd-group > span { flex-basis: 100%; } }
+
+/* Kartu kutipan */
+.qc-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-left: 8px; vertical-align: middle; border: 1px solid var(--border); border-radius: 50%; background: var(--bg); color: var(--channel); font: 900 17px/1 'Merriweather', serif; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.qc-btn::after { content: ''; position: absolute; inset: -9px; }
+.article-body p:hover .qc-btn, .qc-btn:focus-visible { opacity: 1; }
+@media (hover: none) { .qc-btn { opacity: .6; } }
+dialog.qc { border: 0; border-radius: 16px; padding: 16px; width: min(92vw, 520px); background: var(--bg); color: var(--text); }
+dialog.qc::backdrop { background: rgba(0,0,0,.6); }
+dialog.qc h2 { font: 900 17px 'Roboto', sans-serif; margin: 0 0 10px; }
+dialog.qc canvas { width: 100%; height: auto; display: block; border-radius: 12px; background: #ddd; }
+.qc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+.qc-act { min-height: 44px; padding: 0 18px; }
+@media (prefers-reduced-motion: reduce) { .qc-btn { transition: none; } }

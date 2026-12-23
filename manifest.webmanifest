@@ -1,0 +1,64 @@
+{
+  "name": "dekil.io",
+  "short_name": "dekil.io",
+  "description": "Portal berita terbaru dan terpercaya.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#21409A",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Terpopuler",
+      "url": "terpopuler.html"
+    },
+    {
+      "name": "Video",
+      "url": "video.html"
+    },
+    {
+      "name": "Foto",
+      "url": "foto.html"
+    },
+    {
+      "name": "Cari berita",
+      "url": "cari.html"
+    },
+    {
+      "name": "Tersimpan",
+      "url": "tersimpan.html"
+    }
+  ],
+  "id": "./index.html",
+  "categories": [
+    "news"
+  ]
+}

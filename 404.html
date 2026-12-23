@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halaman Tidak Ditemukan — dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+  <meta name="robots" content="noindex">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#21409A"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="404">
+<main class="container page-wrap">
+  <div class="nf">
+    <div>
+      <div class="nf-code">404</div>
+      <h1>Halaman yang kamu cari tidak ada</h1>
+      <p>Tautan mungkin sudah berubah atau salah ketik. Coba cari kata kunci, atau lanjutkan dari salah satu halaman populer di bawah ini.</p>
+      <div class="nf-search">
+        <input id="nfQ" type="text" placeholder="Cari berita, video, atau foto…" autocomplete="off" aria-label="Kata kunci">
+        <button class="btn-login" id="nfBtn">Cari</button>
+      </div>
+      <div class="nf-links" id="nfLinks"></div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>Sedang Ramai Dibaca</h2><a class="see-all" href="terpopuler.html">Lihat peringkat</a></div>
+    <div class="reco-grid" id="nfReco"></div>
+  </section>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.DTK, X = window.DTKX;
+  const go = () => { const q = document.getElementById('nfQ').value.trim(); if (!q) { X.toast('Ketik kata kunci dulu ya.'); return; } X.saveRecent(q); location.href = D.cariUrl(q); };
+  document.getElementById('nfBtn').addEventListener('click', go);
+  document.getElementById('nfQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  const links = [['Beranda', 'index.html'], ['Terpopuler', 'terpopuler.html'], ['Video', 'video.html'], ['Foto', 'foto.html'], ['Topik', 'topik.html'], ['Penulis', 'penulis.html'], ['Akun MPC', 'masuk.html'], ['Redaksi', 'halaman.html?p=redaksi']];
+  document.getElementById('nfLinks').innerHTML = links.map((l) => '<a class="chip" href="' + l[1] + '">' + l[0] + '</a>').join('');
+  const pop = D.A.slice().sort((a, b) => b.w - a.w).slice(0, 6);
+  document.getElementById('nfReco').innerHTML = pop.map((a) =>
+    '<article class="reco-card"><a href="' + D.artUrl(a.i) + '"><div class="thumb">' + D.img(a.s, 360, 225, a.c) + D.badge(a) + '</div></a>' +
+    '<span class="ch-label" style="color:' + D.CH[a.c] + '">' + D.esc(a.c) + '</span><h3><a href="' + D.artUrl(a.i) + '">' + D.esc(a.t) + '</a></h3></article>').join('');
+})();
+</script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

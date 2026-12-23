@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video — 20Dekil | dekil.io</title>
+  <meta property="og:site_name" content="dekil.io">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#21409A">
+
+<meta name="description" content="Hub video dekil.io: pemutar, daftar putar, dan riwayat tonton.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#21409A">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/aksesibel.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-page="video">
+<main class="container page-wrap">
+  <nav class="breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Video</span></nav>
+  <section class="band" style="--accent:#e11b22">
+    <div class="band-row"><div>
+      <div class="ch-eyebrow">20Dekil · Ruang Tonton</div>
+      <h1>Video Pilihan Hari Ini</h1>
+      <p>Pemutar dengan garis waktu, kecepatan, volume, mode teater, dan daftar putar otomatis. Semua klip adalah simulasi demo di atas gambar diam.</p>
+      <div class="band-stats"><div><b id="vStat1">0</b><span>KLIP</span></div><div><b id="vStat2">0</b><span>TOTAL DURASI</span></div><div><b id="vStat3">0</b><span>DITONTON</span></div></div>
+    </div></div>
+  </section>
+
+  <div class="v-layout">
+    <div>
+      <div class="v-stage" id="vStage">
+        <img id="vPoster" alt="" src="">
+        <div class="v-scrim"></div>
+        <div class="v-badge"><span class="v-chip">20DEKIL</span><span class="v-chip sim">PEMUTARAN SIMULASI</span></div>
+        <div class="v-center"><button class="v-big" id="vBig" aria-label="Putar"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+        <div class="v-title-ov"><h2 id="vTitle"></h2><div class="m" id="vMeta"></div></div>
+        <div class="v-ctrl">
+          <div class="v-seek" id="vSeek" role="slider" tabindex="0" aria-label="Garis waktu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="v-track"><div class="v-buf" id="vBuf"></div><div class="v-fill" id="vFill"></div></div><div class="v-knob" id="vKnob"></div>
+          </div>
+          <div class="v-row">
+            <button class="v-btn" id="vPlay" aria-label="Putar/Jeda"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="v-btn" id="vBack" aria-label="Mundur 10 detik"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L4 12l7 7M4 12h9a7 7 0 0 1 0 14"/></svg></button>
+            <button class="v-btn" id="vFwd" aria-label="Maju 10 detik"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M20 12h-9a7 7 0 0 0 0 14"/></svg></button>
+            <span class="v-time"><span id="vTime">0:00</span> / <span id="vDur">0:00</span></span>
+            <button class="v-btn" id="vMute" aria-label="Bisukan"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+            <input class="v-vol" id="vVol" type="range" min="0" max="100" value="80" aria-label="Volume">
+            <select class="v-sel" id="vSpeed" aria-label="Kecepatan"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+            <div class="v-right">
+              <label class="v-toggle"><input type="checkbox" id="vAuto" checked> Putar berikutnya</label>
+              <button class="v-btn" id="vTheater" aria-label="Mode teater"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/></svg></button>
+              <button class="v-btn" id="vNext" aria-label="Klip berikutnya"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6 5v14l9-7zM17 5h2v14h-2z"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="v-actions">
+        <button class="v-act" id="vLike">👍 Suka <span id="vLikeN">0</span></button>
+        <button class="v-act" id="vSave">🔖 Simpan</button>
+        <button class="v-act" id="vShare">🔗 Salin tautan</button>
+        <a class="v-act" id="vArticle" href="#">📰 Buka artikel</a>
+      </div>
+      <p class="v-note">Pintasan: <b>Spasi/K</b> putar-jeda · <b>←/→</b> 10 detik · <b>M</b> bisu · <b>T</b> teater · <b>N</b> berikutnya.</p>
+
+      <div class="ctrl" style="position:static;margin-top:20px">
+        <div class="ctrl-row" style="border-top:0;padding-top:0">
+          <div class="field-inline"><label class="ctrl-label" for="vCh">Kanal</label><select class="sel" id="vCh"></select></div>
+          <div class="field-inline"><label class="ctrl-label" for="vSort">Urutkan</label><select class="sel" id="vSort"><option value="new">Terbaru</option><option value="pop">Terpopuler</option><option value="long">Terpanjang</option><option value="short">Terpendek</option></select></div>
+          <div class="field-inline"><label class="ctrl-label" for="vLen">Durasi</label><select class="sel" id="vLen"><option value="all">Semua</option><option value="short">&lt; 2 menit</option><option value="mid">2–6 menit</option><option value="long">&gt; 6 menit</option></select></div>
+          <div class="field-inline grow"><label class="ctrl-label" for="vQ">Saring</label><input class="sel" id="vQ" placeholder="Ketik judul video…"></div>
+          <div class="ctrl-right"><button class="btn-reset sm" id="vReset">Reset</button></div>
+        </div>
+      </div>
+      <p class="list-info" id="vInfo"></p>
+      <div class="v-grid" id="vGrid"></div>
+      <div class="empty" id="vEmpty" hidden><div class="emo">🎬</div><h3>Tidak ada klip yang cocok</h3><p>Longgarkan filter durasi atau kanal untuk melihat klip lain.</p><button class="btn-reset" id="vReset2">Reset Filter</button></div>
+
+      <section class="section" id="vHistWrap" hidden>
+        <div class="section-head"><h2>Baru Ditonton</h2><button class="btn-reset sm" id="vClearHist">Hapus riwayat</button></div>
+        <div class="hist-row v-scroll" id="vHist"></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="widget"><h3 class="widget-title">Berikutnya</h3><div class="upnext v-scroll" id="vUpNext"></div></div>
+      <div class="widget"><h3 class="widget-title">Disimpan</h3><div class="saved-mini v-scroll" id="vSaved"></div></div>
+      <div class="ad-box ad-300">ADVERTISEMENT</div>
+    </aside>
+  </div>
+</main>
+<script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/video.js"></script>
+<script src="js/berita.js"></script>
+<script src="js/tautan.js"></script>
+<script src="js/aksesibel.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
