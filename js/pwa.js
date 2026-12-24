@@ -14,12 +14,12 @@
     bar.innerHTML = '<span>Versi baru dekil.io tersedia.</span><button type="button" class="main">Muat ulang</button><button type="button">Nanti</button>';
     document.body.appendChild(bar);
     const [go, later] = bar.querySelectorAll('button');
-    go.addEventListener('click', () => { worker.postMessage({ type: 'SKIP_WAITING' }); });
+    go.addEventListener('click', () => { wantReload = true; worker.postMessage({ type: 'SKIP_WAITING' }); });
     later.addEventListener('click', () => { bar.remove(); bar = null; });
     go.focus();
   }
-  let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) return; reloading = true; location.reload(); });
+  let reloading = false, wantReload = false;   /* muat ulang hanya bila pengguna menekan "Muat ulang" */
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!wantReload || reloading) return; reloading = true; location.reload(); });
   addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then((reg) => {
       if (reg.waiting && navigator.serviceWorker.controller) promptUpdate(reg.waiting);

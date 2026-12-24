@@ -160,10 +160,13 @@ function renderArticle() {
     <span class="avatar" style="background:${avatarColor(A.author)}">${initials(A.author)}</span>
     <span><span class="a-name">${esc(A.author)}</span><br><span class="a-role">Reporter ${esc(A.channel)} · Editor: ${esc(A.editor)}</span></span>
     <span class="a-follow"><button class="btn-follow" id="followBtn">Ikuti</button></span>`;
+  const FF = window.DEKIL_FOLLOW;
+  const paintF = (b, on, yes, no) => { b.classList.toggle('on', on); b.textContent = on ? yes : no; b.setAttribute('aria-pressed', String(on)); };
+  paintF($('followBtn'), FF.isOn('penulis', A.author), 'Mengikuti', 'Ikuti');
   $('followBtn').addEventListener('click', (e) => {
-    const on = e.currentTarget.classList.toggle('on');
-    e.currentTarget.textContent = on ? 'Mengikuti' : 'Ikuti';
-    toast(on ? `Kamu mengikuti ${A.author} (demo)` : 'Berhenti mengikuti (demo)');
+    const on = FF.toggle('penulis', A.author);
+    paintF(e.currentTarget, on, 'Mengikuti', 'Ikuti');
+    toast(on ? `Kamu mengikuti ${A.author}` : `Berhenti mengikuti ${A.author}`);
   });
 
   renderReactions();
@@ -216,12 +219,14 @@ function renderSidebar() {
     <div class="comment-item"><div class="cnum"><b>${(SEED_COMMENTS[a.id]||[]).length * 37 + 12}</b><small>Komentar</small></div>
       <h4><a href="${artUrl(a.id)}">${esc(a.title)}</a></h4></div>`).join('');
   $('channelBox').innerHTML = `<div class="cb-head"><span class="cb-logo" style="color:${color}">${esc(A.channel)}</span></div>
-    <p>Kanal ${esc(A.channel)} menyajikan berita terbaru dan mendalam seputar topiknya. Ikuti untuk notifikasi artikel baru (demo).</p>
+    <p>Kanal ${esc(A.channel)} menyajikan berita terbaru dan mendalam seputar topiknya. Ikuti untuk mendapat notifikasi artikel baru.</p>
     <button class="btn-follow" id="followChannel">Ikuti Kanal</button>`;
+  const paintF = (b, on, yes, no) => { b.classList.toggle('on', on); b.textContent = on ? yes : no; b.setAttribute('aria-pressed', String(on)); };
+  paintF($('followChannel'), window.DEKIL_FOLLOW.isOn('kanal', A.channel), 'Mengikuti Kanal', 'Ikuti Kanal');
   $('followChannel').addEventListener('click', (e) => {
-    const on = e.currentTarget.classList.toggle('on');
-    e.currentTarget.textContent = on ? 'Mengikuti Kanal' : 'Ikuti Kanal';
-    toast(on ? `Kamu mengikuti ${A.channel} (demo)` : 'Berhenti mengikuti kanal (demo)');
+    const on = window.DEKIL_FOLLOW.toggle('kanal', A.channel);
+    paintF(e.currentTarget, on, 'Mengikuti Kanal', 'Ikuti Kanal');
+    toast(on ? `Kamu mengikuti ${A.channel}` : `Berhenti mengikuti ${A.channel}`);
   });
 }
 

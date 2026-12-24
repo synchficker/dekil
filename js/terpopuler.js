@@ -217,6 +217,7 @@
       .map((t) => '<a class="tag" href="' + D.cariUrl(t) + '"># ' + D.esc(t) + '</a>').join('');
     prevOrder = slice.map((r) => r.a.i);
     syncUrl();
+    if (window.DEKIL_A11Y) window.DEKIL_A11Y(); /* rapikan label/kontras segera, tanpa jeda */
   }
 
   function renderControls() {

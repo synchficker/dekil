@@ -1,0 +1,17 @@
+{
+  "name": "dekil-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal berita dekil.io (situs statis HTML/CSS/JS)",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node build.mjs",
+    "test": "playwright test",
+    "test:a11y": "playwright test tests/a11y.spec.js",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.48.0"
+  }
+}

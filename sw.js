@@ -1,10 +1,10 @@
 /* Service worker dekil.io — cache inti, stale-while-revalidate untuk aset, jaringan-dulu untuk halaman */
-const VERSION = 'dekil-v7', MEDIA = 'dekil-media-v1', MAX_MEDIA = 80;
+const VERSION = 'dekil-v8', MEDIA = 'dekil-media-v1', MAX_MEDIA = 80;
 const CORE = [
   'index.html', 'kanal.html', 'cari.html', 'terpopuler.html', 'artikel.html', 'video.html', 'foto.html', 'topik.html',
   'penulis.html', 'masuk.html', 'halaman.html', 'tersimpan.html', '404.html', 'offline.html',
   'css/style.css', 'css/pages.css', 'css/hub.css', 'css/stage.css', 'css/artikel.css', 'css/baca.css', 'css/simpan.css', 'css/aksesibel.css',
-  'js/data.js', 'js/berita.js', 'js/tautan.js', 'js/simpan.js', 'js/tersimpan.js', 'js/baca.js', 'js/aksesibel.js', 'js/pwa.js',
+  'js/data.js', 'js/berita.js', 'js/tautan.js', 'js/simpan.js', 'js/ikuti.js', 'js/notif.js', 'js/untukkamu.js', 'js/tersimpan.js', 'js/baca.js', 'js/aksesibel.js', 'js/pwa.js',
   'js/chrome.js', 'js/shell.js', 'js/wire.js', 'js/script.js', 'js/artikel.js', 'js/kanal.js', 'js/cari.js', 'js/terpopuler.js',
   'js/video.js', 'js/foto.js', 'js/listing.js', 'js/masuk.js', 'js/halaman.js',
   'manifest.webmanifest', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'

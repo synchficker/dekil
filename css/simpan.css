@@ -37,3 +37,31 @@
 .sv-q { padding: 6px 0; }
 .sv-qlink { flex: 1; min-height: 44px; display: flex; align-items: center; color: var(--text); font-weight: 600; }
 @media (max-width: 560px) { .sv-thumb { flex-basis: 92px; } .sv-text h3 { font-size: 14.5px; } .sv-actions { width: 100%; } }
+
+/* ===== Ikuti, notifikasi, Untuk Kamu ===== */
+.nt-btn { position: relative; flex: 0 0 auto; width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.nt-btn:hover { background: var(--bg-soft); }
+.nt-badge { position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #c62828; color: #fff; font: 800 11px/18px 'Roboto', sans-serif; text-align: center; }
+.nt-badge[hidden], .nt-panel[hidden] { display: none; }
+.nt-panel { position: fixed; z-index: 140; width: min(380px, calc(100vw - 16px)); max-height: min(70vh, 520px); display: flex; flex-direction: column; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.22); overflow: hidden; }
+.nt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.nt-title { font: 900 16px 'Roboto', sans-serif; }
+.nt-head button { min-height: 36px; padding: 0 8px; border: 0; background: none; color: var(--brand-blue, #21409A); font: 700 12.5px 'Roboto', sans-serif; cursor: pointer; }
+.nt-head button:disabled { color: var(--text-soft); cursor: default; opacity: .6; }
+.nt-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.nt-item { display: grid; gap: 3px; padding: 12px 14px 12px 22px; position: relative; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.nt-item:hover { background: var(--bg-soft); }
+.nt-item.unread::before { content: ''; position: absolute; left: 9px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-orange, #f59e0b); }
+.nt-x { font: 800 11.5px 'Roboto', sans-serif; color: var(--text-soft); }
+.nt-t { font: 700 14px/1.38 'Roboto', sans-serif; }
+.nt-m { font-size: 12px; color: var(--text-soft); }
+.nt-empty { margin: 0; padding: 22px 16px; text-align: center; color: var(--text-soft); font-size: 13.5px; }
+.nt-item:focus-visible, .nt-head button:focus-visible { outline: 3px solid var(--brand-orange, #f59e0b); outline-offset: -3px; }
+.uk-strip { margin: 4px 0 22px; }
+.uk-note { font-size: 12px; color: var(--text-soft); }
+.uk-why { font: 700 12px 'Roboto', sans-serif; color: var(--brand-blue, #21409A); }
+.uk-hint { margin: 0; padding: 14px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-soft); font-size: 14px; }
+.uk-hint a { color: var(--brand-blue, #21409A); font-weight: 700; }
+
+/* HP sempit: beri ruang untuk lonceng di bilah atas (pendaftaran tetap ada di halaman Masuk) */
+@media (max-width: 400px) { .fb-user .fb-btn:not(.blue) { display: none; } }

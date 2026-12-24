@@ -63,16 +63,18 @@
     }
     return { r: 255, g: 255, b: 255 };
   }
-  const SEL = '.ch, .rank, .up.move, #followBtn, .sg-ch, .sv-ch, .lm-ch, .meta > span, .rank-sub span, .ch-label, .ch-label a, .sp-card div, .credit';
+  const SEL = '.ch, .rank, .up.move, #followBtn, .sg-ch, .sv-ch, .lm-ch, .meta > span, .rank-sub span, .ch-label, .ch-label a, .sp-card div, .credit, .baca-juga > b, .cb-logo, #followChannel, #sideChannels > a, [style*="var(--accent)"]';
   function contrast(reset) {
     $$(SEL).forEach((el) => {
       if (reset && el.dataset.a11yC0 != null) { el.style.color = el.dataset.a11yC0; delete el.dataset.a11yC0; delete el.dataset.a11yDone; }
       if (el.dataset.a11yDone) return;
+      if (el.getAnimations && el.getAnimations().length) return;   /* warna sedang beranimasi: ukur nanti */
       const cs = getComputedStyle(el), fg = rgb(cs.color), bg = bgOf(el);
       if (!fg || !bg || fg.a < 1) return;
       const fs = parseFloat(cs.fontSize), need = (fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700)) ? 3 : 4.5;
       let op = 1; for (let n = el; n && n.nodeType === 1; n = n.parentElement) op *= parseFloat(getComputedStyle(n).opacity);
       const L2 = lum(bg.r, bg.g, bg.b); let { r, g, b } = fg;
+      op = Math.max(op, .6);   /* jangan menggelapkan berlebihan akibat fade sesaat */
       const mix = (c, k) => c * op + k * (1 - op);
       const ratio = () => { const L1 = lum(mix(r, bg.r), mix(g, bg.g), mix(b, bg.b)); return (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); };
       el.dataset.a11yDone = '1';
@@ -88,7 +90,7 @@
 
   /* lencana berlatar warna kanal dengan teks putih: gelapkan latar secukupnya */
   function badges(reset) {
-    $$('#channelBadge').forEach((el) => {
+    $$('#channelBadge, .avatar').forEach((el) => {
       if (reset && el.dataset.a11yB0 != null) { el.style.background = el.dataset.a11yB0; delete el.dataset.a11yB0; }
       if (el.dataset.a11yB0 != null) return;
       const cs = getComputedStyle(el), fg = rgb(cs.color), bg = rgb(cs.backgroundColor); if (!fg || !bg || bg.a < .99) return;
@@ -124,9 +126,11 @@
 
   let t;
   const run = () => { landmarks(); linkNames(); headings(); contrast(false); badges(false); };
+  window.DEKIL_A11Y = run;
   const later = () => { clearTimeout(t); t = setTimeout(run, 120); };
   skipLink();
   dialog('#drawer', 'open', 'Menu lengkap'); dialog('#loginModal', 'open', 'Masuk ke akun'); dialog('#lb', 'open', 'Penampil foto');
+  document.addEventListener('animationend', later, true); document.addEventListener('transitionend', later, true);
   new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
   new MutationObserver(() => { contrast(true); badges(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   run(); setTimeout(run, 500);
