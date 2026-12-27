@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /masuk.html
-Disallow: /tersimpan.html
-
-Sitemap: https://dekil.io/sitemap.xml
