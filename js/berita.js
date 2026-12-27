@@ -134,8 +134,8 @@
   /* Alamat artikel: berita lengkap -> ?s=slug ; judul lain -> ?s=slug&judul=...&ch=... (halaman contoh) */
   const url = (title, ch) => {
     const f = byTitle(title);
-    if (f) return 'artikel.html?s=' + f.slug;
-    return 'artikel.html?s=' + slug(title) + '&judul=' + encodeURIComponent(title) + (ch ? '&ch=' + encodeURIComponent(ch) : '');
+    if (f) return 'artikel/?s=' + f.slug;
+    return 'artikel/?s=' + slug(title) + '&judul=' + encodeURIComponent(title) + (ch ? '&ch=' + encodeURIComponent(ch) : '');
   };
   window.DEKIL = { SITE, slug, ARTICLES, byTitle, url };
 })();

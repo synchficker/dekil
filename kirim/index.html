@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base href="../">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirim Tulisan — dekil.io</title>
+  <meta name="description" content="Kirim opini, kolom, atau gagasanmu ke redaksi dekil.io.">
+  <meta property="og:site_name" content="dekil.io">
+  <meta name="theme-color" content="#21409A">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css"><link rel="stylesheet" href="css/simpan.css"><link rel="stylesheet" href="css/kirim.css">
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.endsWith('/index.html')) {
+      location.replace(p.slice(0, -10) + location.search + location.hash);
+    } else if (p.endsWith('.html') && !p.endsWith('/404.html')) {
+      location.replace(p.slice(0, -5) + '/' + location.search + location.hash);
+    }
+  })();
+</script>
+</head>
+<body data-page="kirim">
+<main class="container page-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">dekil.io</a><span class="sep">›</span><span>Kirim Tulisan</span></nav>
+  <h1 class="sv-title">Kirim Tulisan</h1>
+  <p class="sv-lead">Punya opini, kolom, atau gagasan? Kirim ke redaksi. Tulisan disaring moderator, disunting redaktur, lalu diterbitkan bila layak. Tidak semua kiriman dimuat.</p>
+
+  <form id="kForm" class="kr-form" novalidate>
+    <div id="kErr" class="kr-err" role="alert" tabindex="-1" hidden></div>
+    <fieldset class="kr-jenis"><legend>Jenis tulisan</legend>
+      <label><input type="radio" name="jenis" value="opini" checked> <b>Opini</b><small>Pendapat atas peristiwa atau isu terkini</small></label>
+      <label><input type="radio" name="jenis" value="kolom"> <b>Kolom</b><small>Tulisan reflektif dari keahlian atau pengalamanmu</small></label>
+      <label><input type="radio" name="jenis" value="gagasan"> <b>Gagasan</b><small>Usulan solusi atau ide untuk dibahas bersama</small></label>
+    </fieldset>
+    <div class="kr-row"><label for="kJudul">Judul</label><input id="kJudul" name="judul" maxlength="200" autocomplete="off" aria-describedby="kJudulH"><small id="kJudulH">8–200 karakter. Judul yang spesifik lebih mudah lolos.</small></div>
+    <div class="kr-row"><label for="kKanal">Kanal yang diusulkan <span>(opsional)</span></label><select id="kKanal" name="kanal"><option value="">Biar redaksi yang menentukan</option></select></div>
+    <div class="kr-row"><label for="kIsi">Isi tulisan</label><textarea id="kIsi" name="isi" rows="14" aria-describedby="kCount"></textarea><small id="kCount" aria-live="polite"></small></div>
+    <div class="kr-row"><label for="kTag">Tag <span>(pisahkan dengan koma, maks. 8)</span></label><input id="kTag" name="tag" autocomplete="off"></div>
+    <div class="kr-2">
+      <div class="kr-row"><label for="kNama">Nama penulis</label><input id="kNama" name="nama" maxlength="80" autocomplete="name"></div>
+      <div class="kr-row"><label for="kSurel">Surel <span>(opsional, hanya untuk dihubungi redaksi)</span></label><input id="kSurel" name="surel" type="email" maxlength="120" autocomplete="email"></div>
+    </div>
+    <div class="kr-hp" aria-hidden="true"><label for="kHp">Jangan diisi</label><input id="kHp" name="situs_web" tabindex="-1" autocomplete="off"></div>
+    <label class="kr-cek"><input type="checkbox" id="kSetuju"> Tulisan ini karya saya sendiri, dan saya mengizinkan redaksi menyunting serta menerbitkannya di dekil.io.</label>
+    <div class="kr-act"><button type="submit" class="btn-reset kr-kirim" id="kKirim">Kirim ke redaksi</button><button type="button" class="btn-reset sm" id="kBersih">Kosongkan</button><small id="kDraf" aria-live="polite"></small></div>
+  </form>
+
+  <section id="kHasil" class="kr-hasil" tabindex="-1" hidden aria-live="polite"></section>
+</main>
+<script src="js/data-store.js"></script><script src="js/data.js"></script><script src="js/shell.js"></script><script src="js/berita.js"></script><script src="js/ikuti.js"></script><script src="js/kirim.js"></script>
+<script src="js/notif.js"></script><script src="js/aksesibel.js"></script><script src="js/pwa.js"></script>
+</body>
+</html>

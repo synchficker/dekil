@@ -27,7 +27,7 @@
     $('boxProfil').hidden = t !== 'profil';
     $('authHead').textContent = t === 'profil' ? 'Profil Kamu' : t === 'daftar' ? 'Buat Akun MPC' : 'Masuk ke Akun';
     if (t === 'profil') paintProfile();
-    history.replaceState(null, '', 'masuk.html' + (t === 'masuk' ? '' : '?tab=' + t));
+    const u = new URL('masuk/', document.baseURI); if (t !== 'masuk') u.searchParams.set('tab', t); history.replaceState(null, '', u.pathname + u.search);
   }
 
   function paintProfile() {
@@ -44,7 +44,7 @@
       '<div class="prof-stat"><b>' + saved.length + '</b><span>KLIP DISIMPAN</span></div>' +
       '<div class="prof-stat"><b>' + comments + '</b><span>KOMENTAR KAMU</span></div>' +
       '<div class="prof-stat"><b>' + searches.length + '</b><span>PENCARIAN</span></div>';
-    $('pSaved').innerHTML = saved.length ? saved.map((id) => { const v = D.byId(id); return '<a href="video.html">🎬 ' + D.esc(v.t) + '</a>'; }).join('') : '<p class="cmp-empty">Belum ada klip tersimpan.</p>';
+    $('pSaved').innerHTML = saved.length ? saved.map((id) => { const v = D.byId(id); return '<a href="video/">🎬 ' + D.esc(v.t) + '</a>'; }).join('') : '<p class="cmp-empty">Belum ada klip tersimpan.</p>';
     $('pSearch').innerHTML = searches.length ? searches.map((q) => '<a href="' + D.cariUrl(q) + '">🔎 ' + D.esc(q) + '</a>').join('') : '<p class="cmp-empty">Belum ada pencarian tersimpan.</p>';
   }
 

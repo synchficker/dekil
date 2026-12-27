@@ -152,7 +152,7 @@ function tampil() {
         MENU.filter((m) => m[2]()).map(([id, t]) => h('a', { class: 'menu', href: '#/' + id, 'aria-current': id === aktif ? 'page' : null }, t)),
         h('div', { class: 'akun' }, h('div', {}, h('b', {}, S.p.user.nama), h('br'), '@' + S.login), h('span', { class: 'lencana', id: 'peranSaya' }, S.p.peran.nama), h('button', { type: 'button', id: 'bKeluar', onclick: keluar }, 'Keluar'))),
       isi));
-  const peta = { dasbor: vDasbor, artikel: vArtikel, kiriman: vKiriman, kanal: () => vJSON('data/kanal.json', 'Kanal', 'kanal.kelola', 'kanal', S.db.kanal), penulis: () => vJSON('data/penulis.json', 'Penulis', 'penulis.kelola', 'penulis', S.db.penulis), pengguna: vPengguna, pengaturan: () => vJSON('data/pengaturan.json', 'Pengaturan situs', 'pengaturan.ubah', 'pengaturan', S.db.pengaturan), riwayat: vRiwayat };
+  const peta = { dasbor: vDasbor, artikel: vArtikel, kiriman: vKiriman, kanal: vKanal, penulis: vPenulis, pengguna: vPengguna, pengaturan: vPengaturan, riwayat: vRiwayat };
   isi.replaceChildren(...[].concat(peta[aktif](arg, isi)).filter(Boolean));
   document.title = (MENU.find((m) => m[0] === aktif) || [])[1] + ' — Panel Admin dekil.io';
 }
@@ -296,20 +296,146 @@ function impor() {
     } catch (e) { galat(err, e); return false; } } }]);
 }
 
-/* ---------- Editor JSON (kanal, penulis, pengaturan) ---------- */
-function vJSON(path, judul, izin, skemaKey, data) {
-  if (!bisa(izin)) return h('p', { class: 'kosong' }, 'Tidak ada akses.');
-  const ta = h('textarea', { id: 'jTeks', style: 'min-height:420px;font-family:ui-monospace,monospace;font-size:13px', spellcheck: 'false' }, JSON.stringify(bersih(data), null, 2));
-  const err = h('div', { tabindex: '-1', hidden: true });
-  return [h('h1', {}, judul), h('p', { class: 'catatan' }, `Berkas ${path}. Perubahan divalidasi terhadap skema sebelum disimpan.`), err, bidang('Isi JSON', ta),
-    h('div', { class: 'alat' }, h('button', { type: 'button', class: 'utama', id: 'bSimpanJson', onclick: async (e) => {
-      err.hidden = true; let baru;
-      try { baru = JSON.parse(ta.value); } catch (x) { return galat(err, 'JSON tidak valid: ' + x.message); }
-      const salah = Array.isArray(baru) ? baru.flatMap((x, i) => cek(x, S.skema[skemaKey]).map((m) => `[${i}] ${m}`)) : cek(baru, S.skema[skemaKey]);
-      if (salah.length) return galat(err, 'Data belum valid:\n' + salah.join('\n'));
-      e.target.disabled = true;
-      try { await komit([{ path, aksi: 'ubah', sebelum: data, sesudah: baru }], `${judul.toLowerCase()}: ubah`); toast('Tersimpan.'); tampil(); } catch (x) { galat(err, x); } finally { e.target.disabled = false; }
-    } }, 'Simpan'))];
+/* ---------- Editor formulir (Kanal, Penulis, Pengaturan) ---------- */
+const inputForm = (id, value = '', type = 'text', attrs = {}) => h('input', { id, type, value: value ?? '', ...attrs });
+const areaForm = (id, value = '', rows = 4) => h('textarea', { id, rows }, value ?? '');
+const listText = (v) => Array.isArray(v) ? v.join('\n') : '';
+const lines = (v) => v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+function editorData({ path, title, permission, schemaKey, data, fields, keyName, allowDelete = true }) {
+  if (!bisa(permission)) return h('p', { class: 'kosong' }, 'Tidak ada akses.');
+  const error = h('div', { tabindex: '-1', hidden: true });
+  const saveItem = async (original, values, isNew, close) => {
+    const before = data;
+    const after = isNew ? [...before, values] : before.map((x) => x[keyName] === original[keyName] ? values : x);
+    const errors = [];
+    const schemaErrors = after.flatMap((x, i) => cek(x, S.skema[schemaKey]).map((m) => `[${i + 1}] ${m}`));
+    errors.push(...schemaErrors);
+    const ids = after.map((x) => String(x[keyName]).toLowerCase());
+    if (new Set(ids).size !== ids.length) errors.push(`${keyName} tidak boleh duplikat.`);
+    if (errors.length) { galat(error, errors.join('\n')); return false; }
+    try {
+      await komit([{ path, aksi: 'ubah', sebelum: before, sesudah: after }], `${title.toLowerCase()}: ${isNew ? 'tambah' : 'ubah'} ${values[keyName]}`);
+      toast(`${title} berhasil disimpan.`); tampil(); return true;
+    } catch (e) { galat(error, e); return false; }
+  };
+  const openEditor = (original = null) => {
+    const isNew = !original;
+    const model = original ? { ...original } : fields.create();
+    const controls = {};
+    const form = h('div', { class: 'form-editor' });
+    const controlsWrap = h('div', { class: 'form-grid' });
+    for (const field of fields.items) {
+      const val = model[field.key];
+      let control;
+      if (field.type === 'textarea') control = areaForm('f_' + field.key, field.array ? listText(val) : val, field.rows || 4);
+      else if (field.type === 'color') control = inputForm('f_' + field.key, val, 'color', { class: 'warna-input' });
+      else if (field.type === 'number') control = inputForm('f_' + field.key, val, 'number', { min: field.min ?? 0, step: field.step || 1 });
+      else control = inputForm('f_' + field.key, val, field.type || 'text', field.attrs || {});
+      controls[field.key] = control;
+      controlsWrap.append(bidang(field.label, control, field.note));
+    }
+    form.append(error, controlsWrap);
+    dialog(`${isNew ? 'Tambah' : 'Edit'} ${title}`, form, [
+      { label: 'Batal', fn: () => true },
+      { label: 'Simpan', kelas: 'utama', fn: async () => {
+        const next = { ...model };
+        for (const field of fields.items) {
+          const value = controls[field.key].value;
+          next[field.key] = field.array ? lines(value) : field.type === 'number' ? Number(value) : value.trim();
+        }
+        return saveItem(model, next, isNew);
+      } }
+    ]);
+  };
+  const rows = h('div', { class: 'tabel-bungkus' });
+  const draw = () => {
+    const columns = fields.columns;
+    rows.replaceChildren(h('table', {},
+      h('thead', {}, h('tr', {}, ...columns.map((c) => h('th', { scope: 'col' }, c.label)), h('th', { scope: 'col' }, 'Aksi'))),
+      h('tbody', {}, data.map((item) => h('tr', {},
+        ...columns.map((c) => h('td', {}, c.render ? c.render(item) : String(item[c.key] ?? '—'))),
+        h('td', { class: 'aksi' },
+          h('button', { type: 'button', onclick: () => openEditor(item) }, 'Edit'),
+          allowDelete ? h('button', { type: 'button', class: 'bahaya', onclick: () => {
+            dialog(`Hapus ${title.toLowerCase()}?`, h('p', {}, `Data “${item[fields.titleKey] || item[keyName]}” akan dihapus dari daftar.`), [
+              { label: 'Batal', fn: () => true },
+              { label: 'Hapus', kelas: 'bahaya', fn: async () => {
+                const after = data.filter((x) => x[keyName] !== item[keyName]);
+                try { await komit([{ path, aksi: 'ubah', sebelum: data, sesudah: after }], `${title.toLowerCase()}: hapus ${item[keyName]}`); toast(`${title} dihapus.`); tampil(); return true; }
+                catch (e) { toast(e.message); return false; }
+              } }
+            ]);
+          } }, 'Hapus') : null)
+      )))
+    ));
+  };
+  draw();
+  return [h('h1', {}, title), h('p', { class: 'catatan' }, `Kelola ${title.toLowerCase()} melalui formulir. Data akan divalidasi otomatis sebelum disimpan.`),
+    h('div', { class: 'alat' }, h('button', { type: 'button', class: 'utama', onclick: () => openEditor() }, `+ Tambah ${title}`)), rows];
+}
+
+function vKanal() {
+  return editorData({ path: 'data/kanal.json', title: 'Kanal', permission: 'kanal.kelola', schemaKey: 'kanal', data: S.db.kanal, keyName: 'id',
+    fields: { create: () => ({ id: '', nama: '', warna: '#21409a', deskripsi: '', subkanal: [], urutan: S.db.kanal.length + 1 }),
+      titleKey: 'nama', items: [
+        { key: 'id', label: 'ID kanal', note: 'Gunakan huruf dan angka tanpa spasi.' },
+        { key: 'nama', label: 'Nama kanal' }, { key: 'warna', label: 'Warna kanal', type: 'color' },
+        { key: 'urutan', label: 'Urutan tampil', type: 'number', min: 1 },
+        { key: 'deskripsi', label: 'Deskripsi', type: 'textarea', rows: 3 },
+        { key: 'subkanal', label: 'Subkanal', type: 'textarea', array: true, rows: 5, note: 'Satu subkanal per baris.' }
+      ], columns: [{ key: 'urutan', label: '#' }, { key: 'nama', label: 'Nama' }, { key: 'id', label: 'ID' }, { key: 'warna', label: 'Warna', render: (x) => h('span', { class: 'swatch' }, h('i', { style: `background:${x.warna}` }), x.warna) }, { key: 'subkanal', label: 'Subkanal', render: (x) => x.subkanal.join(', ') || '—' }] }
+  });
+}
+function vPenulis() {
+  return editorData({ path: 'data/penulis.json', title: 'Penulis', permission: 'penulis.kelola', schemaKey: 'penulis', data: S.db.penulis, keyName: 'id',
+    fields: { create: () => ({ id: '', nama: '', peran: 'Reporter', bio: '' }), titleKey: 'nama',
+      items: [{ key: 'id', label: 'ID penulis', note: 'Gunakan slug unik, contoh: nama-penulis.' }, { key: 'nama', label: 'Nama penulis' },
+        { key: 'peran', label: 'Peran / jabatan' }, { key: 'bio', label: 'Biografi singkat', type: 'textarea', rows: 4 }],
+      columns: [{ key: 'nama', label: 'Nama' }, { key: 'peran', label: 'Peran' }, { key: 'id', label: 'ID' }, { key: 'bio', label: 'Bio', render: (x) => x.bio || '—' }] }
+  });
+}
+function vPengaturan() {
+  if (!bisa('pengaturan.ubah')) return h('p', { class: 'kosong' }, 'Tidak ada akses.');
+  const data = S.db.pengaturan;
+  const wrap = h('div', { class: 'pengaturan-form' });
+  const error = h('div', { tabindex: '-1', hidden: true });
+  const fields = {};
+  const groups = [
+    ['Identitas situs', [['nama','Nama website',data.situs?.nama],['url','URL website',data.situs?.url],['bahasa','Kode bahasa',data.situs?.bahasa]]],
+    ['Repositori GitHub', [['pemilik','Pemilik repositori',data.repo?.pemilik],['namaRepo','Nama repositori',data.repo?.nama],['cabang','Cabang utama',data.repo?.cabang]]],
+    ['Pengiriman tulisan', [['endpoint','URL endpoint (opsional)',data.kiriman?.endpoint],['surel','Email redaksi',data.kiriman?.surel],['min','Minimal karakter',data.kiriman?.min_karakter,'number'],['maks','Maksimal karakter',data.kiriman?.maks_karakter,'number']]],
+    ['Moderasi', [['kata','Kata terlarang (satu per baris)',listText(data.moderasi?.kata_terlarang),'textarea']]]
+  ];
+  for (const [group, items] of groups) {
+    const box = h('section', { class: 'kartu' }, h('h2', {}, group));
+    const grid = h('div', { class: 'form-grid' });
+    for (const [key, label, value, type] of items) {
+      const el = type === 'textarea' ? areaForm('set_' + key, value, 5) : inputForm('set_' + key, value, type || 'text');
+      fields[key] = el; grid.append(bidang(label, el));
+    }
+    box.append(grid); wrap.append(box);
+  }
+  const jenis = ['opini','kolom','gagasan'];
+  const cekJenis = jenis.map((j) => { const c = h('input', { type: 'checkbox', checked: (data.kiriman?.jenis || []).includes(j), value: j }); return h('label', { class: 'pilih' }, c, j); });
+  wrap.append(h('section', { class: 'kartu' }, h('h2', {}, 'Jenis tulisan yang diterima'), h('div', { class: 'pilih-bungkus' }, cekJenis)));
+  const save = h('button', { type: 'button', class: 'utama', onclick: async (e) => {
+    error.hidden = true;
+    const next = {
+      ...data,
+      situs: { ...data.situs, nama: fields.nama.value.trim(), url: fields.url.value.trim(), bahasa: fields.bahasa.value.trim() },
+      repo: { ...data.repo, pemilik: fields.pemilik.value.trim(), nama: fields.namaRepo.value.trim(), cabang: fields.cabang.value.trim() },
+      kiriman: { ...data.kiriman, endpoint: fields.endpoint.value.trim(), surel: fields.surel.value.trim(), min_karakter: Number(fields.min.value), maks_karakter: Number(fields.maks.value), jenis: cekJenis.filter((x) => x.firstChild.checked).map((x) => x.firstChild.value) },
+      moderasi: { ...(data.moderasi || {}), kata_terlarang: lines(fields.kata.value) }
+    };
+    if (!next.situs.url || !/^https?:\/\//i.test(next.situs.url)) return galat(error, 'URL website harus diawali http:// atau https://.');
+    if (!next.repo.pemilik || !next.repo.nama || !next.repo.cabang) return galat(error, 'Lengkapi pemilik, nama repositori, dan cabang GitHub.');
+    if (next.kiriman.min_karakter < 1 || next.kiriman.maks_karakter < next.kiriman.min_karakter) return galat(error, 'Rentang karakter kiriman tidak valid.');
+    e.target.disabled = true;
+    try { await komit([{ path: 'data/pengaturan.json', aksi: 'ubah', sebelum: data, sesudah: next }], 'pengaturan: ubah konfigurasi situs'); toast('Pengaturan berhasil disimpan.'); tampil(); }
+    catch (x) { galat(error, x); } finally { e.target.disabled = false; }
+  } }, 'Simpan pengaturan');
+  return [h('h1', {}, 'Pengaturan situs'), h('p', { class: 'catatan' }, 'Ubah konfigurasi melalui formulir. Token GitHub tidak disimpan di berkas pengaturan ini.'), error, wrap, save];
 }
 
 /* ---------- Pengguna & Peran ---------- */

@@ -35,12 +35,12 @@
     <div class="fb-user" id="fbUser"></div>
   </div></div>
   <header class="header" id="siteHeader"><div class="container header-inner">
-    <a href="index.html" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+    <a href="./" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
     <div class="header-right">
       <div class="header-datetime"><span id="dateNow"></span><span id="clockNow"></span></div>
-      <a href="video.html" class="live-link"><span class="dot"></span> Video</a>
-      <a href="foto.html" class="hide-mobile link-plain">Foto</a>
-      <a href="terpopuler.html" class="hide-mobile link-plain">Terpopuler</a>
+      <a href="video/" class="live-link"><span class="dot"></span> Video</a>
+      <a href="foto/" class="hide-mobile link-plain">Foto</a>
+      <a href="terpopuler/" class="hide-mobile link-plain">Terpopuler</a>
       <button class="icon-btn" id="themeBtn" aria-label="Ganti mode gelap/terang">
         <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -48,7 +48,7 @@
     </div></div>
   </header>
   <nav class="nav" id="mainNav"><div class="container nav-inner">
-    <a href="index.html" class="nav-logo" id="navLogo" aria-label="dekil.io" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+    <a href="./" class="nav-logo" id="navLogo" aria-label="dekil.io" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
     <button class="nav-arrow" id="navPrev" aria-label="Geser kiri"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="nav-list" id="navList"></div>
     <button class="nav-arrow" id="navNext" aria-label="Geser kanan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -57,14 +57,14 @@
   const BOTTOM = `
   <footer class="footer"><div class="container footer-grid">
     <div class="footer-brand">
-      <a href="index.html" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <a href="./" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       <button class="btn-reset sm" id="installBtn" hidden>⭳ Pasang aplikasi</button>
     </div>
-    <div class="footer-col"><h4>Kategori</h4><a href="kanal.html?ch=dekilNews">dekilNews</a><a href="kanal.html?ch=dekilFinance">dekilFinance</a><a href="kanal.html?ch=dekilHot">dekilHot</a><a href="kanal.html?ch=dekilInet">dekilInet</a><a href="kanal.html?ch=dekilSport">dekilSport</a></div>
-    <div class="footer-col"><h4>Jelajah</h4><a href="terpopuler.html">Terpopuler</a><a href="video.html">Video</a><a href="foto.html">Foto</a><a href="topik.html">Topik</a><a href="penulis.html">Penulis</a><a href="cari.html">Pencarian</a></div>
-    <div class="footer-col"><h4>Tentang</h4><a href="halaman.html?p=redaksi">Redaksi</a><a href="halaman.html?p=pedoman">Pedoman Media Siber</a><a href="halaman.html?p=kontak">Kontak</a><a href="halaman.html?p=karir">Karir</a><a href="halaman.html?p=iklan">Info Iklan</a><a href="halaman.html?p=privacy">Privacy Policy</a><a href="halaman.html?p=disclaimer">Disclaimer</a></div>
+    <div class="footer-col"><h4>Kategori</h4><a href="kanal/?ch=dekilNews">dekilNews</a><a href="kanal/?ch=dekilFinance">dekilFinance</a><a href="kanal/?ch=dekilHot">dekilHot</a><a href="kanal/?ch=dekilInet">dekilInet</a><a href="kanal/?ch=dekilSport">dekilSport</a></div>
+    <div class="footer-col"><h4>Jelajah</h4><a href="terpopuler/">Terpopuler</a><a href="video/">Video</a><a href="foto/">Foto</a><a href="topik/">Topik</a><a href="penulis/">Penulis</a><a href="cari/">Pencarian</a></div>
+    <div class="footer-col"><h4>Tentang</h4><a href="halaman/?p=redaksi">Redaksi</a><a href="halaman/?p=pedoman">Pedoman Media Siber</a><a href="halaman/?p=kontak">Kontak</a><a href="halaman/?p=karir">Karir</a><a href="halaman/?p=iklan">Info Iklan</a><a href="halaman/?p=privacy">Privacy Policy</a><a href="halaman/?p=disclaimer">Disclaimer</a></div>
   </div><div class="footer-bottom"><div class="container">
-    <div class="legal-links"><a href="halaman.html?p=redaksi">Redaksi</a><a href="halaman.html?p=pedoman">Pedoman Media Siber</a><a href="halaman.html?p=kotakpos">Kotak Pos</a><a href="halaman.html?p=iklan">Info Iklan</a><a href="halaman.html?p=privacy">Privacy Policy</a><a href="halaman.html?p=disclaimer">Disclaimer</a></div>
+    <div class="legal-links"><a href="halaman/?p=redaksi">Redaksi</a><a href="halaman/?p=pedoman">Pedoman Media Siber</a><a href="halaman/?p=kotakpos">Kotak Pos</a><a href="halaman/?p=iklan">Info Iklan</a><a href="halaman/?p=privacy">Privacy Policy</a><a href="halaman/?p=disclaimer">Disclaimer</a></div>
     <p>Copyright © <span id="yearNow">2026</span> dekil.io. Seluruh hak cipta dilindungi.</p>
   </div></div></footer>
   <div class="overlay" id="overlay"></div>
@@ -72,7 +72,7 @@
     <span class="logo logo-sm"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></span>
     <button class="icon-btn" id="drawerClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="drawer-body">
-      <h4>dekil.io</h4><div class="drawer-links"><a href="index.html">Beranda</a><a href="terpopuler.html">Terpopuler</a><a href="video.html">Video</a><a href="foto.html">Foto</a><a href="topik.html">Topik</a><a href="penulis.html">Penulis</a><a href="tersimpan.html">Tersimpan</a><a href="masuk.html">Akun MPC</a></div>
+      <h4>dekil.io</h4><div class="drawer-links"><a href="./">Beranda</a><a href="terpopuler/">Terpopuler</a><a href="video/">Video</a><a href="foto/">Foto</a><a href="topik/">Topik</a><a href="penulis/">Penulis</a><a href="tersimpan/">Tersimpan</a><a href="masuk/">Akun MPC</a></div>
       <h4>Kategori Berita</h4><div class="drawer-links two" id="drawerChannels"></div>
       <h4>Daerah</h4><div class="drawer-links two" id="drawerRegions"></div>
     </div></aside>
@@ -80,17 +80,17 @@
     <button class="icon-btn modal-close" id="modalClose" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <span class="logo logo-sm"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></span>
     <h3>Masuk</h3><p class="modal-sub">Lanjutkan ke halaman akun untuk masuk atau mendaftar (demo).</p>
-    <a class="btn-primary" href="masuk.html" style="display:block;text-align:center;text-decoration:none">Buka Halaman Akun</a>
+    <a class="btn-primary" href="masuk/" style="display:block;text-align:center;text-decoration:none">Buka Halaman Akun</a>
     <div class="modal-divider"><span>atau</span></div>
     <button class="btn-social" id="googleBtn">Lanjutkan dengan Google</button>
-    <p class="modal-foot">Belum punya akun? <a href="masuk.html?tab=daftar">Daftar</a></p>
+    <p class="modal-foot">Belum punya akun? <a href="masuk/?tab=daftar">Daftar</a></p>
   </div></div>
   <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah">
-    <a href="index.html" data-nav="home">${ICO.home}<span>Beranda</span></a>
-    <a href="kanal.html?ch=dekilNews" data-nav="kanal">${ICO.grid}<span>Kanal</span></a>
-    <a href="cari.html" data-nav="cari">${ICO.search}<span>Cari</span></a>
-    <a href="video.html" data-nav="video">${ICO.play}<span>Video</span></a>
-    <a href="masuk.html" data-nav="masuk">${ICO.user}<span>Akun</span></a>
+    <a href="./" data-nav="home">${ICO.home}<span>Beranda</span></a>
+    <a href="kanal/?ch=dekilNews" data-nav="kanal">${ICO.grid}<span>Kanal</span></a>
+    <a href="cari/" data-nav="cari">${ICO.search}<span>Cari</span></a>
+    <a href="video/" data-nav="video">${ICO.play}<span>Video</span></a>
+    <a href="masuk/" data-nav="masuk">${ICO.user}<span>Akun</span></a>
   </nav>
   <button class="back-top" id="backTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   <div class="toast" id="toast"></div>`;
@@ -128,17 +128,17 @@
   function renderAccount() {
     const s = session(), box = $('fbUser');
     if (s) {
-      box.innerHTML = '<div class="fb-account"><a href="masuk.html" class="fb-account" style="text-decoration:none"><span class="fb-ava" style="background:' + s.color + '">' + D.esc(D.initials(s.name)) + '</span><span class="fb-name">' + D.esc(s.name) + '</span></a><button class="fb-out" id="fbOut">Keluar</button></div>';
+      box.innerHTML = '<div class="fb-account"><a href="masuk/" class="fb-account" style="text-decoration:none"><span class="fb-ava" style="background:' + s.color + '">' + D.esc(D.initials(s.name)) + '</span><span class="fb-name">' + D.esc(s.name) + '</span></a><button class="fb-out" id="fbOut">Keluar</button></div>';
       on('fbOut', 'click', () => { setSession(null); renderAccount(); toast('Kamu sudah keluar (demo).'); });
     } else {
-      box.innerHTML = '<a href="masuk.html?tab=daftar" class="fb-btn">Daftar MPC</a><a href="masuk.html" class="fb-btn blue">Masuk</a>';
+      box.innerHTML = '<a href="masuk/?tab=daftar" class="fb-btn">Daftar MPC</a><a href="masuk/" class="fb-btn blue">Masuk</a>';
     }
   }
 
   const active = new URLSearchParams(location.search).get('ch');
-  $('navList').innerHTML = Object.keys(D.CH).map((c) => '<a href="' + D.kanalUrl(c) + '" class="nav-link' + (c === active ? ' is-active' : '') + '" style="--ch:' + D.CH[c] + '">' + D.esc(c) + '</a>').join('') + '<a href="terpopuler.html" class="nav-link" style="--ch:#e11b22">Terpopuler</a><a href="video.html" class="nav-link" style="--ch:#e11b22">Video</a><a href="foto.html" class="nav-link" style="--ch:#5b2d90">Foto</a>';
+  $('navList').innerHTML = Object.keys(D.CH).map((c) => '<a href="' + D.kanalUrl(c) + '" class="nav-link' + (c === active ? ' is-active' : '') + '" style="--ch:' + D.CH[c] + '">' + D.esc(c) + '</a>').join('') + '<a href="terpopuler/" class="nav-link" style="--ch:#e11b22">Terpopuler</a><a href="video/" class="nav-link" style="--ch:#e11b22">Video</a><a href="foto/" class="nav-link" style="--ch:#5b2d90">Foto</a>';
   $('drawerChannels').innerHTML = Object.keys(D.CH).map((c) => '<a href="' + D.kanalUrl(c) + '" style="color:' + D.CH[c] + '">' + D.esc(c) + '</a>').join('');
-  $('drawerRegions').innerHTML = ['dekilJateng','dekilJatim','dekilJabar','dekilSulsel','dekilSumut','dekilBali','dekilSumbagsel','dekilJogja','dekilKalimantan'].map((r) => '<a href="kanal.html?ch=dekilNews&sub=Daerah">' + r + '</a>').join('');
+  $('drawerRegions').innerHTML = ['dekilJateng','dekilJatim','dekilJabar','dekilSulsel','dekilSumut','dekilBali','dekilSumbagsel','dekilJogja','dekilKalimantan'].map((r) => '<a href="kanal/?ch=dekilNews&sub=Daerah">' + r + '</a>').join('');
   document.querySelectorAll('#bottomNav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === PAGE));
   if (active) { const el = $('navList').querySelector('.is-active'); if (el) $('navList').scrollLeft = Math.max(0, el.offsetLeft - 120); }
 

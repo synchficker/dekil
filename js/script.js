@@ -13,7 +13,7 @@ const CH = {
 };
 const NAV_CHANNELS = Object.keys(CH);
 const REGIONS = ['dekilJateng','dekilJatim','dekilJabar','dekilSulsel','dekilSumut','dekilBali','dekilSumbagsel','dekilJogja','dekilKalimantan'];
-const artUrl = (id) => `artikel.html?id=${id}`;
+const artUrl = (id) => `artikel/?id=${id}`;
 
 const HERO = { t:'Libur Nataru di Depan Mata: Panduan Lengkap Perjalanan Aman dan Titik Antisipasi Kemacetan', c:'dekilNews', m:5, s:900, id:1,
   d:'Mulai dari rekayasa lalu lintas, jadwal transportasi tambahan, hingga tips menghadapi cuaca ekstrem — semuanya dirangkum dalam satu panduan.' };

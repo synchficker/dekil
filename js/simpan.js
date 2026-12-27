@@ -5,7 +5,7 @@
   const KB = 'dekil_bookmarks_v1', KH = 'dekil_history_v1';
   const rd = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  const okUrl = (u) => typeof u === 'string' && /^artikel\.html\?s=[a-z0-9-]*(&|$)/.test(u);
+  const okUrl = (u) => typeof u === 'string' && /^artikel\/\?s=[a-z0-9-]*(&|$)/.test(u);
   const clean = (r) => r && typeof r.k === 'string' && typeof r.t === 'string' && okUrl(r.u);
   const byTs = (a, b) => (b.ts || 0) - (a.ts || 0);
   const S = {
@@ -46,7 +46,7 @@
     btn.addEventListener('click', () => {
       const old = S.bookmarks().find((r) => r.k === rec.k);
       if (old) { S.remove(rec.k); paint(); notify('Dihapus dari Tersimpan', 'Urungkan', () => { S.add(old); paint(); }); }
-      else if (S.add(rec)) { paint(); notify('Artikel disimpan', 'Lihat', () => { location.href = 'tersimpan.html'; }); }
+      else if (S.add(rec)) { paint(); notify('Artikel disimpan', 'Lihat', () => { location.href = 'tersimpan/'; }); }
       else notify('Gagal menyimpan: penyimpanan browser penuh atau dinonaktifkan.');
     });
     paint();
@@ -76,7 +76,7 @@
     if (items.length) {
       const sec = document.createElement('section');
       sec.className = 'lm-strip'; sec.setAttribute('aria-labelledby', 'lmH');
-      sec.innerHTML = '<div class="lm-head"><h2 id="lmH">Lanjutkan membaca</h2><a href="tersimpan.html#riwayat">Lihat riwayat</a></div><div class="lm-row"></div>';
+      sec.innerHTML = '<div class="lm-head"><h2 id="lmH">Lanjutkan membaca</h2><a href="tersimpan/#riwayat">Lihat riwayat</a></div><div class="lm-row"></div>';
       const row = sec.querySelector('.lm-row');
       items.forEach((r) => {
         const a = document.createElement('a');
@@ -95,7 +95,7 @@
 
   /* ---------- Menu samping: tautan ke Tersimpan ---------- */
   const dl = document.querySelector('#drawer .drawer-links:not(.two)');
-  if (dl && !dl.querySelector('a[href="tersimpan.html"]')) {
-    const a = document.createElement('a'); a.href = 'tersimpan.html'; a.textContent = 'Tersimpan'; dl.appendChild(a);
+  if (dl && !dl.querySelector('a[href="tersimpan/"]')) {
+    const a = document.createElement('a'); a.href = 'tersimpan/'; a.textContent = 'Tersimpan'; dl.appendChild(a);
   }
 })();

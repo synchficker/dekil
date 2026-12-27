@@ -50,7 +50,7 @@
     if (list) {
       list.innerHTML = Object.keys(D.CH).map((c) =>
         '<a href="' + D.kanalUrl(c) + '" class="nav-link' + (c === active ? ' is-active' : '') + '" style="--ch:' + D.CH[c] + '">' + D.esc(c) + '</a>'
-      ).join('') + '<a href="kanal.html?ch=dekilNews" class="nav-link" style="--ch:#21409A">Indeks</a>';
+      ).join('') + '<a href="kanal/?ch=dekilNews" class="nav-link" style="--ch:#21409A">Indeks</a>';
       if (active) {
         const el = list.querySelector('.is-active');
         if (el) list.scrollLeft = Math.max(0, el.offsetLeft - 120);
@@ -60,7 +60,7 @@
     if (dc) dc.innerHTML = Object.keys(D.CH).map((c) => '<a href="' + D.kanalUrl(c) + '" style="color:' + D.CH[c] + '">' + D.esc(c) + '</a>').join('');
     const dr = $('drawerRegions');
     if (dr) dr.innerHTML = ['dekilJateng','dekilJatim','dekilJabar','dekilSulsel','dekilSumut','dekilBali','dekilSumbagsel','dekilJogja','dekilKalimantan']
-      .map((r) => '<a href="kanal.html?ch=dekilNews&sub=Daerah">' + r + '</a>').join('');
+      .map((r) => '<a href="kanal/?ch=dekilNews&sub=Daerah">' + r + '</a>').join('');
   }
 
   const openDrawer = () => { $('drawer').classList.add('open'); $('overlay').classList.add('show'); document.body.style.overflow = 'hidden'; };

@@ -41,7 +41,7 @@
     if (state.sort !== 'new') q.set('sort', state.sort);
     if (state.type !== 'all') q.set('type', state.type);
     if (state.view !== 'list') q.set('view', state.view);
-    history.replaceState(null, '', 'kanal.html?' + q.toString());
+    const u = new URL('kanal/', document.baseURI); u.search = q.toString(); history.replaceState(null, '', u.pathname + u.search);
   }
 
   function itemHtml(a, idx) {
@@ -62,7 +62,7 @@
   }
 
   function renderBand() {
-    $('breadcrumb').innerHTML = '<a href="index.html">dekil.io</a><span class="sep">›</span><span>' + D.esc(ch) + '</span>' +
+    $('breadcrumb').innerHTML = '<a href="./">dekil.io</a><span class="sep">›</span><span>' + D.esc(ch) + '</span>' +
       (state.sub !== 'all' ? '<span class="sep">›</span><span>' + D.esc(state.sub) + '</span>' : '');
     $('chName').textContent = ch;
     $('chDesc').textContent = info.d;

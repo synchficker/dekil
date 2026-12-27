@@ -50,7 +50,7 @@
       '<article class="item" style="animation-delay:' + Math.min(i * 40, 280) + 'ms"><div class="item-text">' +
       '<h3><a href="' + D.artUrl(a.i) + '">' + D.esc(a.t) + '</a></h3>' + D.meta(a.c, a.m) +
       '<p>' + D.esc(a.e) + '</p><div class="item-stats"><span class="type-pill">' + D.TYPE[a.k] + '</span><span>👁 ' + D.nf(a.w) + '</span><span>💬 ' + D.nf(a.n) + '</span>' +
-      (MODE === 'topik' ? '<a href="penulis.html?nama=' + encodeURIComponent(a.a) + '">✍ ' + D.esc(a.a) + '</a>' : '<span>' + D.esc(a.u) + '</span>') +
+      (MODE === 'topik' ? '<a href="penulis/?nama=' + encodeURIComponent(a.a) + '">✍ ' + D.esc(a.a) + '</a>' : '<span>' + D.esc(a.u) + '</span>') +
       '</div></div><a href="' + D.artUrl(a.i) + '" class="thumb-link"><div class="thumb">' + D.img(a.s, 336, 220, a.c) + D.badge(a) + '</div></a></article>').join('');
     $('lstEmpty').hidden = all.length > 0;
     $('lstInfo').textContent = all.length ? 'Menampilkan ' + slice.length + ' dari ' + all.length + ' karya' : '';
@@ -65,18 +65,18 @@
       const count = {};
       D.A.forEach((a) => a.g.forEach((t) => { count[t] = (count[t] || 0) + 1; }));
       $('lstCloud').innerHTML = TAGS.sort((a, b) => count[b] - count[a]).map((t) =>
-        '<a href="topik.html?tag=' + encodeURIComponent(t) + '" style="font-size:' + (11 + Math.min(6, count[t])) + 'px;' + (t === key ? 'border-color:var(--accent);color:var(--accent)' : '') + '">#' + D.esc(t) + '</a>').join('');
+        '<a href="topik/?tag=' + encodeURIComponent(t) + '" style="font-size:' + (11 + Math.min(6, count[t])) + 'px;' + (t === key ? 'border-color:var(--accent);color:var(--accent)' : '') + '">#' + D.esc(t) + '</a>').join('');
       const rel = {};
       base().forEach((a) => a.g.forEach((t) => { if (t !== key) rel[t] = (rel[t] || 0) + 1; }));
       $('lstRelated').innerHTML = Object.keys(rel).sort((a, b) => rel[b] - rel[a]).slice(0, 10)
-        .map((t) => '<a href="topik.html?tag=' + encodeURIComponent(t) + '">#' + D.esc(t) + '</a>').join('') || '<p class="cmp-empty">Belum ada topik terkait.</p>';
+        .map((t) => '<a href="topik/?tag=' + encodeURIComponent(t) + '">#' + D.esc(t) + '</a>').join('') || '<p class="cmp-empty">Belum ada topik terkait.</p>';
     } else {
       $('lstCloud').innerHTML = AUTHORS.map((n) =>
-        '<a href="penulis.html?nama=' + encodeURIComponent(n) + '" style="' + (n === key ? 'border-color:var(--accent);color:var(--accent)' : '') + '">' + D.esc(n) + '</a>').join('');
+        '<a href="penulis/?nama=' + encodeURIComponent(n) + '" style="' + (n === key ? 'border-color:var(--accent);color:var(--accent)' : '') + '">' + D.esc(n) + '</a>').join('');
       const rel = {};
       base().forEach((a) => a.g.forEach((t) => { rel[t] = (rel[t] || 0) + 1; }));
       $('lstRelated').innerHTML = Object.keys(rel).sort((a, b) => rel[b] - rel[a]).slice(0, 10)
-        .map((t) => '<a href="topik.html?tag=' + encodeURIComponent(t) + '">#' + D.esc(t) + '</a>').join('');
+        .map((t) => '<a href="topik/?tag=' + encodeURIComponent(t) + '">#' + D.esc(t) + '</a>').join('');
     }
   }
 

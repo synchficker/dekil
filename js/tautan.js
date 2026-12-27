@@ -1,7 +1,7 @@
 /* Menyertakan judul & kanal pada setiap link artikel agar halaman yang dibuka sesuai */
 (function () {
   'use strict';
-  const HEAD = 'h1 a[href^="artikel.html"], h2 a[href^="artikel.html"], h3 a[href^="artikel.html"], h4 a[href^="artikel.html"]';
+  const HEAD = 'h1 a[href^="artikel/"], h2 a[href^="artikel/"], h3 a[href^="artikel/"], h4 a[href^="artikel/"]';
   const text = (el) => {
     const c = el.cloneNode(true);
     c.querySelectorAll('.sg-ch, .ch-label, .rank, .meta, .badge, .thumb').forEach((x) => x.remove());
@@ -17,7 +17,7 @@
     return null;
   }
   function run() {
-    document.querySelectorAll('a[href^="artikel.html"]').forEach((a) => {
+    document.querySelectorAll('a[href^="artikel/"]').forEach((a) => {
       if (a.hasAttribute('data-keep')) return;
       const s = source(a);
       const title = s && text(s);
@@ -27,7 +27,7 @@
       const box = a.closest('article, li, .item, .pop-item, .feed-item') || a.parentElement.parentElement;
       const m = (box.textContent || '').match(/dekil[A-Z][a-z]+|Sepakbola|Wolipop/);
       const ch = found ? found.c : (m ? m[0] : '');
-      const href = window.DEKIL ? window.DEKIL.url(title, ch) : 'artikel.html?judul=' + encodeURIComponent(title);
+      const href = window.DEKIL ? window.DEKIL.url(title, ch) : 'artikel/?judul=' + encodeURIComponent(title);
       if (a.getAttribute('href') !== href) a.setAttribute('href', href);
     });
   }

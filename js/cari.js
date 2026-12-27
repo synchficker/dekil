@@ -72,7 +72,7 @@
     if (state.per !== 10) q.set('per', state.per);
     if (state.page > 1) q.set('page', state.page);
     const s = q.toString();
-    history.replaceState(null, '', 'cari.html' + (s ? '?' + s : ''));
+    const u = new URL('cari/', document.baseURI); if (s) u.search = s; history.replaceState(null, '', u.pathname + u.search);
     document.title = (state.q ? '"' + state.q + '" — ' : '') + 'Pencarian | dekil.io';
   }
 

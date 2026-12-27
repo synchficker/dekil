@@ -1,15 +1,15 @@
 /* ============================================================
    Penghubung beranda & artikel ke seluruh halaman baru.
-   Tambahkan sebelum </body> pada index.html dan artikel.html,
+   Tambahkan sebelum </body> pada ./ dan artikel/,
    setelah script halaman masing-masing:
    <script src="js/wire.js"></script>
    ============================================================ */
 (function () {
   'use strict';
   const REGIONS = ['dekilJateng','dekilJatim','dekilJabar','dekilSulsel','dekilSumut','dekilBali','dekilSumbagsel','dekilJogja','dekilKalimantan'];
-  const kanal = (ch) => 'kanal.html?ch=' + encodeURIComponent(ch);
-  const cari = (q) => 'cari.html?q=' + encodeURIComponent(q);
-  const pop = (t) => 'terpopuler.html' + (t ? '?tab=' + t : '');
+  const kanal = (ch) => 'kanal/?ch=' + encodeURIComponent(ch);
+  const cari = (q) => 'cari/?q=' + encodeURIComponent(q);
+  const pop = (t) => 'terpopuler/' + (t ? '?tab=' + t : '');
   const SKEY = 'clone_session';
   const session = () => { try { return JSON.parse(localStorage.getItem(SKEY)); } catch (e) { return null; } };
   const initials = (n) => String(n).trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -39,11 +39,11 @@
     const nav = document.createElement('nav');
     nav.className = 'bottom-nav'; nav.id = 'bottomNav'; nav.setAttribute('aria-label', 'Navigasi bawah');
     nav.innerHTML =
-      '<a href="index.html" class="' + (page === 'home' ? 'on' : '') + '">' + ICO.home + '<span>Beranda</span></a>' +
+      '<a href="./" class="' + (page === 'home' ? 'on' : '') + '">' + ICO.home + '<span>Beranda</span></a>' +
       '<a href="' + kanal('dekilNews') + '">' + ICO.grid + '<span>Kanal</span></a>' +
-      '<a href="cari.html">' + ICO.search + '<span>Cari</span></a>' +
-      '<a href="video.html">' + ICO.play + '<span>Video</span></a>' +
-      '<a href="masuk.html">' + ICO.user + '<span>Akun</span></a>';
+      '<a href="cari/">' + ICO.search + '<span>Cari</span></a>' +
+      '<a href="video/">' + ICO.play + '<span>Video</span></a>' +
+      '<a href="masuk/">' + ICO.user + '<span>Akun</span></a>';
     document.body.appendChild(nav);
   }
 
@@ -52,14 +52,14 @@
     if (!box) return;
     const s = session();
     if (s) {
-      box.innerHTML = '<div class="fb-account"><a href="masuk.html" class="fb-account" style="text-decoration:none">' +
+      box.innerHTML = '<div class="fb-account"><a href="masuk/" class="fb-account" style="text-decoration:none">' +
         '<span class="fb-ava" style="background:' + s.color + '">' + initials(s.name) + '</span>' +
         '<span class="fb-name">' + s.name.replace(/[<>&]/g, '') + '</span></a>' +
         '<button class="fb-out" id="fbOut">Keluar</button></div>';
       const out = document.getElementById('fbOut');
       if (out) out.addEventListener('click', () => { localStorage.removeItem(SKEY); account(); });
     } else {
-      box.innerHTML = '<a href="masuk.html?tab=daftar" class="fb-btn">Daftar MPC</a><a href="masuk.html" class="fb-btn blue">Masuk</a>';
+      box.innerHTML = '<a href="masuk/?tab=daftar" class="fb-btn">Daftar MPC</a><a href="masuk/" class="fb-btn blue">Masuk</a>';
     }
   }
 
@@ -67,7 +67,7 @@
     document.querySelectorAll('#navList .nav-link').forEach((a) => {
       const t = a.textContent.trim();
       a.removeAttribute('data-demo');
-      a.href = t === 'Indeks' ? kanal('dekilNews') : t === 'Terpopuler' ? pop('pop') : t === 'Video' ? 'video.html' : t === 'Foto' ? 'foto.html' : kanal(t);
+      a.href = t === 'Indeks' ? kanal('dekilNews') : t === 'Terpopuler' ? pop('pop') : t === 'Video' ? 'video/' : t === 'Foto' ? 'foto/' : kanal(t);
     });
     document.querySelectorAll('#drawerChannels a').forEach((a) => { a.removeAttribute('data-demo'); a.href = kanal(a.textContent.trim()); });
     document.querySelectorAll('#drawerRegions a').forEach((a) => {
@@ -75,19 +75,19 @@
     });
     document.querySelectorAll('.drawer-links a').forEach((a) => {
       const t = a.textContent.trim();
-      const map = { Terpopuler: pop('pop'), Pencarian: 'cari.html', Video: 'video.html', Foto: 'foto.html', Topik: 'topik.html', Penulis: 'penulis.html', 'Akun MPC': 'masuk.html', 'Live TV': 'video.html', 'Kirim Tulisan': 'kirim.html' };
+      const map = { Terpopuler: pop('pop'), Pencarian: 'cari/', Video: 'video/', Foto: 'foto/', Topik: 'topik/', Penulis: 'penulis/', 'Akun MPC': 'masuk/', 'Live TV': 'video/', 'Kirim Tulisan': 'kirim/' };
       if (map[t]) { a.removeAttribute('data-demo'); a.href = map[t]; }
     });
     document.querySelectorAll('.footer-col a, .legal-links a').forEach((a) => {
       const t = a.textContent.trim();
       const map = {
         Terpopuler: pop('pop'), 'Paling Banyak Dibaca': pop('read'), 'Komentar Terbanyak': pop('comment'),
-        Video: 'video.html', Foto: 'foto.html', Topik: 'topik.html', Penulis: 'penulis.html',
-        'Indeks Berita': kanal('dekilNews'), Pencarian: 'cari.html', Beranda: 'index.html',
-        Redaksi: 'halaman.html?p=redaksi', 'Pedoman Media Siber': 'halaman.html?p=pedoman',
-        Kontak: 'halaman.html?p=kontak', Karir: 'halaman.html?p=karir', 'Info Iklan': 'halaman.html?p=iklan',
-        'Privacy Policy': 'halaman.html?p=privacy', Disclaimer: 'halaman.html?p=disclaimer',
-        'Kotak Pos': 'halaman.html?p=kotakpos', 'Kirim Tulisan': 'kirim.html'
+        Video: 'video/', Foto: 'foto/', Topik: 'topik/', Penulis: 'penulis/',
+        'Indeks Berita': kanal('dekilNews'), Pencarian: 'cari/', Beranda: './',
+        Redaksi: 'halaman/?p=redaksi', 'Pedoman Media Siber': 'halaman/?p=pedoman',
+        Kontak: 'halaman/?p=kontak', Karir: 'halaman/?p=karir', 'Info Iklan': 'halaman/?p=iklan',
+        'Privacy Policy': 'halaman/?p=privacy', Disclaimer: 'halaman/?p=disclaimer',
+        'Kotak Pos': 'halaman/?p=kotakpos', 'Kirim Tulisan': 'kirim/'
       };
       if (map[t]) { a.removeAttribute('data-demo'); a.href = map[t]; }
       if (a.closest('.footer-col') && /^dekil/.test(t) && !map[t]) { a.removeAttribute('data-demo'); a.href = kanal(t); }
@@ -96,8 +96,8 @@
       const t = a.textContent.trim();
       if (t === 'Indeks Berita') { a.removeAttribute('data-demo'); a.href = kanal('dekilNews'); }
       if (t === 'Lihat Selengkapnya') { a.removeAttribute('data-demo'); a.href = pop('pop'); }
-      if (t === 'Ke Halaman Video') { a.removeAttribute('data-demo'); a.href = 'video.html'; }
-      if (t === 'Lihat Semua') { a.removeAttribute('data-demo'); a.href = 'foto.html'; }
+      if (t === 'Ke Halaman Video') { a.removeAttribute('data-demo'); a.href = 'video/'; }
+      if (t === 'Lihat Semua') { a.removeAttribute('data-demo'); a.href = 'foto/'; }
     });
     document.querySelectorAll('#tagList .tag').forEach((b) => {
       if (b.dataset.wired) return;
@@ -116,27 +116,27 @@
       const card = a.closest('.v-card');
       if (!card) return;
       const isPhoto = !!card.querySelector('.badge') && /Foto/.test(card.querySelector('.badge').textContent);
-      a.removeAttribute('data-demo'); a.href = isPhoto ? 'foto.html' : 'video.html';
+      a.removeAttribute('data-demo'); a.href = isPhoto ? 'foto/' : 'video/';
     });
-    document.querySelectorAll('.sp-card').forEach((a) => { a.removeAttribute('data-demo'); a.href = 'topik.html'; });
+    document.querySelectorAll('.sp-card').forEach((a) => { a.removeAttribute('data-demo'); a.href = 'topik/'; });
     document.querySelectorAll('.reco-card .ch-label, .feat-card .ch-label').forEach((s) => {
       const t = s.textContent.trim();
       if (!/^dekil|^Wolipop|^Sepakbola/.test(t) || s.querySelector('a')) return;
       s.innerHTML = '<a href="' + kanal(t) + '" style="color:inherit">' + t + '</a>';
     });
-    document.querySelectorAll('.header-right .live-link').forEach((a) => { a.removeAttribute('data-demo'); a.href = 'video.html'; });
+    document.querySelectorAll('.header-right .live-link').forEach((a) => { a.removeAttribute('data-demo'); a.href = 'video/'; });
     document.querySelectorAll('.link-plain').forEach((a) => {
       const t = a.textContent.trim();
-      if (t === 'Kirim Tulisan') { a.removeAttribute('data-demo'); a.href = 'kirim.html'; }
+      if (t === 'Kirim Tulisan') { a.removeAttribute('data-demo'); a.href = 'kirim/'; }
     });
     document.querySelectorAll('.article-meta .author b, .author-card .a-name').forEach((b) => {
       if (b.querySelector('a')) return;
       const n = b.textContent.trim();
-      b.innerHTML = '<a href="penulis.html?nama=' + encodeURIComponent(n) + '" style="color:inherit">' + n + '</a>';
+      b.innerHTML = '<a href="penulis/?nama=' + encodeURIComponent(n) + '" style="color:inherit">' + n + '</a>';
     });
     document.querySelectorAll('.tag-row .tag').forEach((a) => {
       const t = a.textContent.replace(/^#\s*/, '').trim();
-      a.href = 'topik.html?tag=' + encodeURIComponent(t);
+      a.href = 'topik/?tag=' + encodeURIComponent(t);
     });
   }
 

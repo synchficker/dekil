@@ -63,7 +63,7 @@
       if (repo.pemilik && repo.nama && json.length < 6000) { const a = document.createElement('a'); a.className = 'btn-reset'; a.target = '_blank'; a.rel = 'noopener'; a.href = `https://github.com/${repo.pemilik}/${repo.nama}/issues/new?title=${encodeURIComponent('Kiriman: ' + obj.judul)}&body=${encodeURIComponent('```json\n' + json + '\n```')}`; a.textContent = 'Kirim lewat GitHub Issue'; box.appendChild(a); }
       hasil.appendChild(box);
     }
-    const lagi = document.createElement('a'); lagi.href = 'index.html'; lagi.textContent = 'Kembali ke beranda'; hasil.appendChild(lagi);
+    const lagi = document.createElement('a'); lagi.href = './'; lagi.textContent = 'Kembali ke beranda'; hasil.appendChild(lagi);
     hasil.focus();
   }
 

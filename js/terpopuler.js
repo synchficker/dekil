@@ -68,7 +68,7 @@
     if (state.q) q.set('q', state.q);
     if (state.density !== 'cozy') q.set('density', state.density);
     const s = q.toString();
-    history.replaceState(null, '', 'terpopuler.html' + (s ? '?' + s : ''));
+    const u = new URL('terpopuler/', document.baseURI); if (s) u.search = s; history.replaceState(null, '', u.pathname + u.search);
     document.title = TABS[state.tab].title + ' — ' + RANGES[state.range].label + ' | dekil.io';
   }
 

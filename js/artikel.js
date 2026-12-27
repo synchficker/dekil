@@ -65,7 +65,7 @@ const REACTIONS = [
 /* ---------- UTIL ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const artUrl = (id) => 'artikel.html?s=' + (ARTICLES.find(x => x.id === id) || ARTICLES[0]).slug;
+const artUrl = (id) => 'artikel/?s=' + (ARTICLES.find(x => x.id === id) || ARTICLES[0]).slug;
 const currentId = (() => {
   const n = parseInt(new URLSearchParams(location.search).get('id'), 10);
   return Number.isFinite(n) && n >= 1 ? ((n - 1) % ARTICLES.length) + 1 : 1;
@@ -80,7 +80,7 @@ const A = (() => {
   if (bySlug) return bySlug;
   if (!title) {
     if (wantSlug) location.replace('404.html');          /* alamat tidak dikenal */
-    else history.replaceState(null, '', 'artikel.html?s=' + base.slug); /* ?id= lama -> alamat baru */
+    else { const u = new URL('artikel/', document.baseURI); u.searchParams.set('s', base.slug); history.replaceState(null, '', u.pathname + u.search); } /* ?id= lama -> alamat baru */
     return base;
   }
   const full = ARTICLES.find(a => a.title === title);
@@ -128,7 +128,7 @@ function toast(msg, actionLabel, actionFn) {
 /* ---------- RENDER ARTIKEL ---------- */
 function renderArticle() {
   document.title = `${A.title} — dekil.io`;
-  $('breadcrumb').innerHTML = `<a href="index.html">dekil.io</a><span class="sep">›</span><a href="#" data-demo>${A.channel}</a><span class="sep">›</span><span class="cur">Berita</span>`;
+  $('breadcrumb').innerHTML = `<a href="./">dekil.io</a><span class="sep">›</span><a href="#" data-demo>${A.channel}</a><span class="sep">›</span><span class="cur">Berita</span>`;
   const badge = $('channelBadge'); badge.textContent = A.channel; badge.style.background = color;
   $('articleTitle').textContent = A.title;
   $('articleLead').textContent = A.lead;
@@ -154,7 +154,7 @@ function renderArticle() {
   }
   $('articleBody').innerHTML = html;
 
-  $('tagRow').innerHTML = A.tags.map(t => `<a class="tag" href="index.html"># ${esc(t)}</a>`).join('');
+  $('tagRow').innerHTML = A.tags.map(t => `<a class="tag" href="./"># ${esc(t)}</a>`).join('');
 
   $('authorCard').innerHTML = `
     <span class="avatar" style="background:${avatarColor(A.author)}">${initials(A.author)}</span>
@@ -382,8 +382,8 @@ document.addEventListener('click', (e) => {
 
 /* ---------- CHROME (nav, drawer, search, theme, modal, scroll) ---------- */
 function renderNav() {
-  $('navList').innerHTML = NAV_CHANNELS.map(c => `<a href="index.html" class="nav-link" style="--ch:${CH[c]}">${c}</a>`).join('') + `<a href="index.html" class="nav-link" style="--ch:#21409A">Indeks</a>`;
-  $('drawerChannels').innerHTML = NAV_CHANNELS.map(c => `<a href="index.html" style="color:${CH[c]}">${c}</a>`).join('');
+  $('navList').innerHTML = NAV_CHANNELS.map(c => `<a href="./" class="nav-link" style="--ch:${CH[c]}">${c}</a>`).join('') + `<a href="./" class="nav-link" style="--ch:#21409A">Indeks</a>`;
+  $('drawerChannels').innerHTML = NAV_CHANNELS.map(c => `<a href="./" style="color:${CH[c]}">${c}</a>`).join('');
   $('drawerRegions').innerHTML = REGIONS.map(c => `<a href="#" data-demo>${c}</a>`).join('');
 }
 function tickClock() {
@@ -487,7 +487,7 @@ onScroll();
 /* ---------- SEO / metadata per artikel ---------- */
 (function seo() {
   const D = window.DEKIL, full = ARTICLES.includes(A);
-  const canon = D.SITE + '/artikel.html?s=' + A.slug + (full ? '' : '&judul=' + encodeURIComponent(A.title));
+  const canon = D.SITE + '/artikel/?s=' + A.slug + (full ? '' : '&judul=' + encodeURIComponent(A.title));
   const img = `https://picsum.photos/seed/dtk${A.seed}/1200/630`;
   const desc = String(A.lead).slice(0, 160);
   const set = (k, v, attr = 'name') => {

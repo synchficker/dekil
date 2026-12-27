@@ -5,7 +5,7 @@
   const KN = 'dekil_notif_v1', KS = 'dekil_notif_seen_v1', MAXN = 40;
   const rd = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const okUrl = (u) => typeof u === 'string' && /^artikel\.html\?s=[a-z0-9-]*(&|$)/.test(u);
+  const okUrl = (u) => typeof u === 'string' && /^artikel\/\?s=[a-z0-9-]*(&|$)/.test(u);
   const list = () => rd(KN).filter((n) => n && typeof n.id === 'string' && typeof n.t === 'string' && okUrl(n.u)).sort((a, b) => b.ts - a.ts);
   const ago = (ts) => { const m = Math.max(1, Math.round((Date.now() - ts) / 60000)); return m < 60 ? m + ' menit lalu' : m < 1440 ? Math.floor(m / 60) + ' jam lalu' : Math.floor(m / 1440) + ' hari lalu'; };
   const say = (m, l, f) => { if (window.DTKX && window.DTKX.toast) return window.DTKX.toast(m, l, f); if (typeof toast === 'function') return toast(m, l, f); };

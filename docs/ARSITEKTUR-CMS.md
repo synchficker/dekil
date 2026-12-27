@@ -84,5 +84,5 @@ Situs statis tidak bisa menerima tulisan langsung, jadi `kirim.html` menyediakan
 - Komentar pembaca masih lokal di browser; moderasi komentar (`komentar.moderasi`) baru siap sebagai hak akses, belum ada penyimpanannya — butuh backend.
 - Panel belum mengunggah gambar (situs memakai gambar placeholder); unggah media = tahap berikutnya.
 - Dua orang menyunting naskah yang sama bersamaan: komit kedua ditolak GitHub (sha tidak cocok) — muat ulang panel lalu ulangi.
-- Peran, kanal, dan penulis disunting lewat editor JSON yang divalidasi, bukan formulir khusus.
+- Kanal, penulis, dan pengaturan situs dikelola melalui formulir visual (tambah, edit, hapus) di Panel Admin; validasi skema tetap berjalan sebelum perubahan dikomit. Matriks peran dan hak akses ditampilkan di panel, sedangkan perubahan definisi peran/izin tetap dilakukan melalui berkas konfigurasi dan pemeriksaan CI.
 - Tahap lanjut yang disarankan bila organisasi membesar: backend (mis. Supabase) untuk akun, komentar, dan kiriman; panel yang sama dapat dipertahankan dengan mengganti `admin/api.js`.

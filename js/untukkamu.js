@@ -14,7 +14,7 @@
     sec = document.createElement('section');
     sec.className = 'uk-strip'; sec.setAttribute('aria-labelledby', 'ukH');
     if (!signals) {
-      sec.innerHTML = '<div class="lm-head"><h2 id="ukH">Untuk Kamu</h2></div><p class="uk-hint">Ikuti kanal, penulis, atau topik favoritmu agar beranda menampilkan berita yang paling relevan. <a href="kanal.html?ch=dekilNews">Pilih kanal</a></p>';
+      sec.innerHTML = '<div class="lm-head"><h2 id="ukH">Untuk Kamu</h2></div><p class="uk-hint">Ikuti kanal, penulis, atau topik favoritmu agar beranda menampilkan berita yang paling relevan. <a href="kanal/?ch=dekilNews">Pilih kanal</a></p>';
       hero.after(sec); return;
     }
     const D = await F.data(); if (!D) { sec = null; return; }

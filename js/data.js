@@ -33,9 +33,9 @@ window.DTK = (function () {
     return '';
   };
 
-  const artUrl = (id) => 'artikel.html?id=' + id;
-  const kanalUrl = (ch) => 'kanal.html?ch=' + encodeURIComponent(ch);
-  const cariUrl = (q) => 'cari.html?q=' + encodeURIComponent(q);
+  const artUrl = (id) => 'artikel/?id=' + id;
+  const kanalUrl = (ch) => 'kanal/?ch=' + encodeURIComponent(ch);
+  const cariUrl = (q) => 'cari/?q=' + encodeURIComponent(q);
   const nf = (n) => new Intl.NumberFormat('id-ID').format(n);
   const initials = (n) => String(n).trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   const hue = (n) => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return 'hsl(' + h + ' 52% 44%)'; };

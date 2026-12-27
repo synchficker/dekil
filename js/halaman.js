@@ -80,7 +80,7 @@
   $('docLead').textContent = doc.lead;
   $('docBody').innerHTML = doc.body;
   document.title = doc.title + ' — dekil.io';
-  $('docNav').innerHTML = Object.keys(DOCS).map((k) => '<a href="halaman.html?p=' + k + '" class="' + (k === id ? 'on' : '') + '">' + DOCS[k].title + '</a>').join('');
+  $('docNav').innerHTML = Object.keys(DOCS).map((k) => '<a href="halaman/?p=' + k + '" class="' + (k === id ? 'on' : '') + '">' + DOCS[k].title + '</a>').join('');
 
   if (doc.form) {
     $('docForm').hidden = false;
