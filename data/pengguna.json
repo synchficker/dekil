@@ -1,4 +1,4 @@
 [
-  { "id": "u-admin", "nama": "Administrator Utama", "github": "GANTI-USERNAME-ADMIN", "peran": "administrator", "kanal": [], "aktif": false },
+  { "id": "u-admin", "nama": "Administrator Utama", "github": "synchficker", "peran": "administrator", "kanal": [], "aktif": true },
   { "id": "u-moderator", "nama": "Moderator Utama", "github": "GANTI-USERNAME-MODERATOR", "peran": "moderator", "kanal": [], "aktif": false }
 ]
