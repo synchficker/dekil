@@ -1,0 +1,27 @@
+.kr-form { display: grid; gap: 16px; max-width: 760px; margin-top: 8px; }
+.kr-form fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; margin: 0; }
+.kr-form legend { font: 800 13px 'Roboto', sans-serif; padding: 0 6px; }
+.kr-jenis label { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; padding: 6px 4px; min-height: 44px; cursor: pointer; }
+.kr-jenis small { grid-column: 2; color: var(--text-soft); font-size: 12.5px; }
+.kr-row { display: grid; gap: 6px; }
+.kr-row label { font: 700 13.5px 'Roboto', sans-serif; }
+.kr-row label span { font-weight: 400; color: var(--text-soft); }
+.kr-row small { color: var(--text-soft); font-size: 12.5px; }
+.kr-form input[type=text], .kr-form input:not([type]), .kr-form input[type=email], .kr-form select, .kr-form textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: 400 15px/1.5 'Roboto', sans-serif; }
+.kr-form textarea { resize: vertical; min-height: 220px; }
+.kr-form [aria-invalid="true"] { border-color: #c62828; }
+.kr-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.kr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.kr-cek { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; min-height: 44px; }
+.kr-cek input { margin-top: 4px; width: 20px; height: 20px; flex: 0 0 auto; }
+.kr-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.kr-kirim { background: var(--brand-blue, #21409A); color: #fff; border-color: var(--brand-blue, #21409A); min-height: 44px; padding: 0 22px; font-weight: 800; }
+.kr-err { padding: 12px 14px; border: 1px solid #c62828; border-radius: 10px; background: rgba(198, 40, 40, .08); color: var(--text); font-size: 14px; }
+.kr-err ul { margin: 6px 0 0; padding-left: 20px; }
+.kr-err[hidden], .kr-hasil[hidden] { display: none; }
+.kr-hasil { max-width: 760px; margin-top: 18px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-soft); display: grid; gap: 10px; }
+.kr-hasil h2 { margin: 0; font: 900 20px 'Roboto', sans-serif; }
+.kr-hasil .kr-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.kr-hasil a.btn-reset, .kr-hasil button { min-height: 44px; display: inline-flex; align-items: center; }
+.kr-form :focus-visible, .kr-hasil :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+@media (max-width: 600px) { .kr-2 { grid-template-columns: minmax(0, 1fr); } }
