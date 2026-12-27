@@ -7,8 +7,12 @@ Portal berita statis (HTML + CSS + JavaScript murni, tanpa backend). Semua data 
 | Bagian | Fungsi |
 |---|---|
 | `*.html` | Halaman: beranda, kanal, artikel, cari, terpopuler, video, foto, topik, penulis, tersimpan, masuk, 404, offline |
-| `js/berita.js` | **Satu-satunya sumber artikel lengkap** (judul, isi, penulis, kanal) |
-| `js/data.js` | Dataset daftar berita untuk kanal, pencarian, dan peringkat |
+| `data/` | **Database JSON** (artikel per berkas, kanal, penulis, peran, pengguna, kiriman) — lihat `docs/ARSITEKTUR-CMS.md` |
+| `js/data-store.js` | Data publik hasil kompilasi `data/` (**dihasilkan** oleh `node build.mjs`, jangan diedit) |
+| `js/berita.js`, `js/data.js` | Pembantu (slug, alamat) dan util data; membaca `window.DEKIL_DB` |
+| `admin/` | **Panel Admin CMS** berbasis peran (`/admin/`) |
+| `kirim.html`, `js/kirim.js` | Halaman Kirim Tulisan untuk pembaca |
+| `scripts/` | Validasi, penjaga hak akses (`guard.mjs`), pengaturan akun, pustaka bersama |
 | `js/simpan.js`, `js/tersimpan.js` | Bookmark, riwayat baca, halaman Tersimpan |
 | `js/ikuti.js`, `js/notif.js`, `js/untukkamu.js` | Ikuti kanal/penulis/topik, lonceng notifikasi, beranda "Untuk Kamu" |
 | `js/baca.js` | Tampilan baca, bacakan artikel, kartu kutipan |
@@ -32,18 +36,20 @@ Service worker (mode luring, pembaruan versi, pasang aplikasi) hanya aktif lewat
 
 ## Menambah atau mengubah berita
 
-1. Edit daftar `ARTICLES` di `js/berita.js` (berita lengkap) dan/atau `js/data.js` (daftar di kanal dan pencarian).
-2. Jalankan `node build.mjs` agar sitemap dan RSS ikut diperbarui.
-3. Jika alamat situs bukan `https://dekil.io`, ubah `SITE` di `js/berita.js`.
+**Lewat Panel Admin** (disarankan): buka `/admin/`, masuk dengan GitHub (atau Mode Uji untuk mencoba). Panel membuat komit ke repositori; deploy otomatis menerbitkannya.
 
-Judul di daftar yang belum punya naskah lengkap akan membuka halaman contoh bertanda `noindex`.
+**Manual**: tambahkan/ubah berkas `data/artikel/<slug>.json`, lalu `npm run build`. Build menolak data yang tidak valid.
+
+Peran, hak akses, alur kerja, dan model keamanan: **`docs/ARSITEKTUR-CMS.md`**.
 
 ## Menjalankan tes
 
 ```bash
 npm install
 npx playwright install chromium
-npm test                   # 3 ukuran layar: desktop, tablet, HP
+npm run validasi           # memeriksa data JSON
+npm run test:unit          # aturan hak akses
+npm test                   # 3 ukuran layar: desktop, tablet, HP (termasuk Panel Admin dengan GitHub palsu)
 npm run test:a11y          # hanya aksesibilitas (axe)
 ```
 
