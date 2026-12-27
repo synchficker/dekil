@@ -1,4 +1,37 @@
 [
-  { "id": "u-admin", "nama": "Administrator Utama", "github": "synchficker", "peran": "administrator", "kanal": [], "aktif": true },
-  { "id": "u-moderator", "nama": "Moderator Utama", "github": "GANTI-USERNAME-MODERATOR", "peran": "moderator", "kanal": [], "aktif": false }
+  {
+    "id": "u-admin",
+    "nama": "Administrator Utama",
+    "github": "synchficker",
+    "peran": "administrator",
+    "kanal": [
+      "dekilNews",
+      "dekilFinance",
+      "dekilInet",
+      "dekilHot",
+      "dekilSport",
+      "Sepakbola",
+      "dekilOto",
+      "dekilTravel",
+      "dekilFood",
+      "dekilHealth",
+      "Wolipop",
+      "dekilX",
+      "20Dekil",
+      "dekilFoto",
+      "dekilEdu",
+      "dekilHikmah",
+      "dekilProperti",
+      "dekilPop"
+    ],
+    "aktif": true
+  },
+  {
+    "id": "u-moderator",
+    "nama": "Moderator Utama",
+    "github": "GANTI-USERNAME-MODERATOR",
+    "peran": "moderator",
+    "kanal": [],
+    "aktif": false
+  }
 ]
