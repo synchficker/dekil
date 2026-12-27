@@ -1,0 +1,22 @@
+[
+  { "id": "administrator", "nama": "Administrator", "deskripsi": "Pemilik sistem: akses penuh, termasuk akun, peran, dan pengaturan.",
+    "izin": ["panel.akses","artikel.lihat.semua","artikel.buat","artikel.edit.sendiri","artikel.edit.semua","artikel.terbitkan","artikel.hapus","kiriman.lihat","kiriman.moderasi","komentar.moderasi","kanal.kelola","penulis.kelola","pengguna.kelola","peran.lihat","pengaturan.ubah","log.lihat"],
+    "lingkup_kanal": "semua", "jenis_diizinkan": null, "status_diizinkan": ["draf","ditinjau","dijadwalkan","terbit","arsip"] },
+  { "id": "pemred", "nama": "Pemimpin Redaksi", "deskripsi": "Memimpin ruang redaksi: menerbitkan semua kanal, mengelola struktur dan penulis.",
+    "izin": ["panel.akses","artikel.lihat.semua","artikel.buat","artikel.edit.sendiri","artikel.edit.semua","artikel.terbitkan","artikel.hapus","kiriman.lihat","kiriman.moderasi","komentar.moderasi","kanal.kelola","penulis.kelola","peran.lihat","log.lihat"],
+    "lingkup_kanal": "semua", "jenis_diizinkan": null, "status_diizinkan": ["draf","ditinjau","dijadwalkan","terbit","arsip"] },
+  { "id": "redaktur", "nama": "Redaktur Kanal", "deskripsi": "Menyunting dan menerbitkan berita pada kanal yang ditugaskan.",
+    "izin": ["panel.akses","artikel.lihat.semua","artikel.buat","artikel.edit.sendiri","artikel.edit.semua","artikel.terbitkan","kiriman.lihat","kiriman.moderasi","komentar.moderasi"],
+    "lingkup_kanal": "ditugaskan", "jenis_diizinkan": null, "status_diizinkan": ["draf","ditinjau","dijadwalkan","terbit","arsip"] },
+  { "id": "moderator", "nama": "Moderator", "deskripsi": "Menjaga kualitas interaksi: menyaring kiriman pembaca dan komentar. Tidak mengubah naskah redaksi.",
+    "izin": ["panel.akses","artikel.lihat.semua","kiriman.lihat","kiriman.moderasi","komentar.moderasi"],
+    "lingkup_kanal": "semua", "jenis_diizinkan": null, "status_diizinkan": [] },
+  { "id": "reporter", "nama": "Reporter / Penulis", "deskripsi": "Menulis berita; naskah diajukan ke redaktur untuk ditinjau dan tidak bisa menerbitkan sendiri.",
+    "izin": ["panel.akses","artikel.buat","artikel.edit.sendiri"],
+    "lingkup_kanal": "semua", "jenis_diizinkan": ["berita","video","foto"], "status_diizinkan": ["draf","ditinjau"] },
+  { "id": "kontributor", "nama": "Kontributor / Kolumnis", "deskripsi": "Penulis tamu: hanya opini, kolom, dan gagasan; diterbitkan setelah ditinjau redaksi.",
+    "izin": ["panel.akses","artikel.buat","artikel.edit.sendiri"],
+    "lingkup_kanal": "semua", "jenis_diizinkan": ["opini","kolom","gagasan"], "status_diizinkan": ["draf","ditinjau"] },
+  { "id": "pembaca", "nama": "Pembaca Umum", "deskripsi": "Tanpa akses panel. Dapat mengirim opini, kolom, atau gagasan lewat halaman Kirim Tulisan.",
+    "izin": [], "lingkup_kanal": "semua", "jenis_diizinkan": ["opini","kolom","gagasan"], "status_diizinkan": [] }
+]

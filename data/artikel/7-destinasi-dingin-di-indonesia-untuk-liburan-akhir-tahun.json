@@ -1,0 +1,73 @@
+{
+  "id": 6,
+  "slug": "7-destinasi-dingin-di-indonesia-untuk-liburan-akhir-tahun",
+  "judul": "7 Destinasi Dingin di Indonesia untuk Liburan Akhir Tahun Tanpa ke Luar Negeri",
+  "kanal": "dekilTravel",
+  "subkanal": "Destinasi",
+  "jenis": "berita",
+  "status": "terbit",
+  "penulis": "Nadia Putri",
+  "tag": [
+    "destinasi wisata",
+    "libur akhir tahun",
+    "dataran tinggi"
+  ],
+  "ringkasan": "Kabut pagi, kebun teh, dan malam yang membutuhkan jaket tebal tanpa perlu paspor.",
+  "tayang": "2026-12-24T07:19:34.283Z",
+  "seed": 905,
+  "statistik": {
+    "dilihat": 143100,
+    "komentar": 121
+  },
+  "editor": "Hendra Wijaya",
+  "menit_baca": 4,
+  "tag_halaman": [
+    "destinasi wisata",
+    "libur akhir tahun",
+    "dataran tinggi",
+    "travel"
+  ],
+  "lead": "Tidak perlu paspor untuk menikmati udara pegunungan dan kabut pagi. Deretan destinasi ini menawarkan suasana sejuk dengan akses yang semakin mudah.",
+  "keterangan_foto": "Kabut pagi menyelimuti perbukitan di salah satu destinasi dataran tinggi. (Foto demo)",
+  "kredit_foto": "Foto: dok. demo / Picsum",
+  "isi": [
+    {
+      "t": "p",
+      "v": "Liburan akhir tahun tidak selalu identik dengan pantai. Bagi pencinta udara sejuk, dataran tinggi Indonesia menawarkan kabut pagi, perkebunan teh, dan malam yang membutuhkan jaket tebal."
+    },
+    {
+      "t": "h2",
+      "v": "Pilih Ketinggian, Pilih Suasana"
+    },
+    {
+      "t": "p",
+      "v": "Setiap kawasan dataran tinggi punya karakter berbeda: ada yang menonjolkan kebun teh dan jalur pendakian ramah keluarga, ada yang menawarkan pasar sayur pagi dan kuliner hangat khas pegunungan."
+    },
+    {
+      "t": "baca",
+      "id": 3
+    },
+    {
+      "t": "p",
+      "v": "Akses jalan menuju kawasan ini umumnya sudah baik, namun tetap需要准备 kendaraan dengan rem yang prima. Jalur menurun panjang menuntut penggunaan gigi rendah agar rem tidak bekerja berlebihan."
+    },
+    {
+      "t": "quote",
+      "v": "Datanglah sebelum matahari terbit. Kabut yang perlahan naik dari lembah adalah pertunjukan yang tidak bisa dibeli dengan tiket mana pun.",
+      "cite": "Catatan perjalanan demo"
+    },
+    {
+      "t": "img",
+      "seed": 950,
+      "cap": "Jalur pendakian ramah keluarga di kawasan dataran tinggi. (Foto demo)"
+    },
+    {
+      "t": "p",
+      "v": "Pesan penginapan jauh hari karena tingkat hunian melonjak saat libur panjang. Pilih tempat yang menyediakan pemanas air dan selimut tebal; dua hal sederhana ini sangat menentukan kenyamanan menginap di udara dingin."
+    },
+    {
+      "t": "p",
+      "v": "Terakhir, hormati ritme lokal. Kawasan dataran tinggi biasanya tenang pada malam hari; menjaga volume suara dan membuang sampah pada tempatnya membantu suasana tetap terjaga untuk pengunjung berikutnya."
+    }
+  ]
+}

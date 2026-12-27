@@ -1,0 +1,81 @@
+{
+  "id": 3,
+  "slug": "review-tablet-rp-3-jutaan-layar-120-hz-baterai",
+  "judul": "Review Tablet Rp 3 Jutaan: Layar 120 Hz, Baterai Awet Seharian, Cocok untuk Pelajar?",
+  "kanal": "dekilInet",
+  "subkanal": "Gadget",
+  "jenis": "berita",
+  "status": "terbit",
+  "penulis": "Fajar Nugroho",
+  "tag": [
+    "review gadget",
+    "tablet",
+    "gadget pelajar"
+  ],
+  "ringkasan": "Diuji sepekan untuk belajar, menonton, dan pekerjaan ringan dengan hasil yang mengejutkan.",
+  "tayang": "2026-12-24T10:19:34.283Z",
+  "seed": 902,
+  "statistik": {
+    "dilihat": 152300,
+    "komentar": 156
+  },
+  "editor": "Rina Marlina",
+  "menit_baca": 5,
+  "tag_halaman": [
+    "review gadget",
+    "tablet",
+    "gadget pelajar",
+    "teknologi"
+  ],
+  "lead": "Tablet kelas menengah kini menawarkan fitur yang dulu hanya ada di perangkat mahal. Kami mengujinya untuk belajar, menonton, dan pekerjaan ringan selama sepekan.",
+  "keterangan_foto": "Tablet kelas menengah diuji untuk kebutuhan belajar dan hiburan ringan. (Foto demo)",
+  "kredit_foto": "Foto: dok. demo / Picsum",
+  "isi": [
+    {
+      "t": "p",
+      "v": "Segmen tablet Rp 3 jutaan semakin ramai. Produsen berlomba menyematkan layar dengan laju penyegaran tinggi, baterai besar, dan bodi tipis yang nyaman digenggam dalam waktu lama."
+    },
+    {
+      "t": "h2",
+      "v": "Layar dan Performa"
+    },
+    {
+      "t": "p",
+      "v": "Layar 120 Hz membuat gulir terasa halus, terutama saat membaca dan menelusuri media sosial. Untuk tugas mengetik dokumen, membuka banyak tab, dan menonton video, performanya terasa lebih dari cukup."
+    },
+    {
+      "t": "p",
+      "v": "Permainan ringan berjalan lancar, namun gim berat dengan grafis tinggi perlu pengaturan menengah agar suhu tetap terkendali. Ini wajar untuk kelas harga yang ditempati."
+    },
+    {
+      "t": "baca",
+      "id": 6
+    },
+    {
+      "t": "quote",
+      "v": "Di kelas harga ini, yang dicari bukan angka benchmark tertinggi, melainkan pengalaman pakai yang konsisten dari pagi sampai malam.",
+      "cite": "Catatan pengujian demo"
+    },
+    {
+      "t": "h2",
+      "v": "Baterai dan Produktivitas"
+    },
+    {
+      "t": "p",
+      "v": "Dalam pemakaian campuran, baterai bertahan seharian dengan sisa yang cukup untuk sesi malam. Pengisian daya memang bukan yang tercepat, tetapi cukup untuk diisi saat istirahat."
+    },
+    {
+      "t": "img",
+      "seed": 920,
+      "cap": "Mode multitasking dengan dua aplikasi berdampingan. (Foto demo)"
+    },
+    {
+      "t": "p",
+      "v": "Dukungan pena aktif menjadi nilai tambah bagi pelajar yang gemar mencatat rumus atau membuat sketsa. Namun pena biasanya dijual terpisah, sehingga perlu diperhitungkan dalam anggaran."
+    },
+    {
+      "t": "p",
+      "v": "Kesimpulannya, tablet ini cocok untuk pelajar dan pekerja mobile yang mengutamakan layar luas, baterai awet, dan harga bersahabat. Bagi pengguna yang mengejar performa gim maksimal, kelas harga di atasnya tetap lebih masuk akal."
+    }
+  ]
+}

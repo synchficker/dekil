@@ -1,0 +1,81 @@
+{
+  "id": 4,
+  "slug": "resep-nastar-lumer-anti-retak-cocok-untuk-pemula-yang",
+  "judul": "Resep Nastar Lumer Anti Retak, Cocok untuk Pemula yang Baru Belajar Bikin Kue Kering",
+  "kanal": "dekilFood",
+  "subkanal": "Resep",
+  "jenis": "berita",
+  "status": "terbit",
+  "penulis": "Laras Wulandari",
+  "tag": [
+    "resep kue kering",
+    "nastar",
+    "resep pemula"
+  ],
+  "ringkasan": "Kunci nastar mulus ada pada adonan yang tidak overmix dan suhu oven yang stabil.",
+  "tayang": "2026-12-24T09:19:34.283Z",
+  "seed": 903,
+  "statistik": {
+    "dilihat": 210500,
+    "komentar": 302
+  },
+  "editor": "Agus Firmansyah",
+  "menit_baca": 4,
+  "tag_halaman": [
+    "resep kue kering",
+    "nastar",
+    "resep pemula",
+    "masakan rumahan"
+  ],
+  "lead": "Kunci nastar yang mulus ada pada adonan yang tidak overmix dan suhu oven yang stabil. Ikuti takaran dan langkah berikut agar hasil pertama sudah layak dipamerkan.",
+  "keterangan_foto": "Nastar lumer dengan permukaan mulus dan isian selai nanas homemade. (Foto demo)",
+  "kredit_foto": "Foto: dok. demo / Picsum",
+  "isi": [
+    {
+      "t": "p",
+      "v": "Nastar sering menjadi kue pertama yang dicoba pemula karena bentuknya sederhana dan rasanya akrab. Tantangannya biasanya dua: permukaan retak dan isian yang bocor saat dipanggang."
+    },
+    {
+      "t": "h2",
+      "v": "Bahan dan Takaran"
+    },
+    {
+      "t": "p",
+      "v": "Gunakan mentega dan margarin dengan perbandingan yang seimbang agar aroma tetap gurih namun bentuk kokoh. Tepung terigu protein rendah membantu tekstur tetap renyah dan tidak keras."
+    },
+    {
+      "t": "baca",
+      "id": 2
+    },
+    {
+      "t": "p",
+      "v": "Untuk isian, selai nanas yang dimasak hingga benar-benar kering lebih aman dibungkus adonan. Selai yang masih basah akan menguap di oven dan mendorong kulit nastar hingga retak."
+    },
+    {
+      "t": "quote",
+      "v": "Adonan nastar cukup diaduk sampai rata. Semakin lama diuleni, semakin besar kemungkinan kue mengembang tidak beraturan dan retak.",
+      "cite": "Catatan dapur demo"
+    },
+    {
+      "t": "h2",
+      "v": "Memanggang dengan Suhu Stabil"
+    },
+    {
+      "t": "p",
+      "v": "Panaskan oven terlebih dahulu dan hindari membuka pintu oven terlalu sering. Suhu yang naik-turun membuat permukaan kue mengering tidak merata dan memicu retakan halus."
+    },
+    {
+      "t": "img",
+      "seed": 930,
+      "cap": "Proses memoles kuning telur untuk kilap permukaan nastar. (Foto demo)"
+    },
+    {
+      "t": "p",
+      "v": "Polesan kuning telur sebaiknya dilakukan dua lapis tipis setelah kue setengah dingin, lalu panggang singkat kembali. Cara ini menghasilkan kilap yang rata tanpa membuat permukaan bergelombang."
+    },
+    {
+      "t": "p",
+      "v": "Simpan nastar dalam wadah kedap udara setelah benar-benar dingin. Dengan begitu tekstur tetap renyah hingga berminggu-minggu, siap disuguhkan saat tamu datang di hari raya."
+    }
+  ]
+}

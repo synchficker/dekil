@@ -1,0 +1,85 @@
+{
+  "id": 1,
+  "slug": "libur-nataru-di-depan-mata-panduan-lengkap-perjalanan-aman",
+  "judul": "Libur Nataru di Depan Mata: Panduan Lengkap Perjalanan Aman dan Titik Antisipasi Kemacetan",
+  "kanal": "dekilNews",
+  "subkanal": "Nasional",
+  "jenis": "berita",
+  "status": "terbit",
+  "penulis": "Rangga Prasetya",
+  "tag": [
+    "libur nataru",
+    "transportasi",
+    "cuaca ekstrem"
+  ],
+  "ringkasan": "Puncak arus libur diprediksi 24 Desember dengan sejumlah titik penyempitan jalan menjadi perhatian.",
+  "tayang": "2026-12-24T11:41:34.283Z",
+  "seed": 900,
+  "statistik": {
+    "dilihat": 128400,
+    "komentar": 214
+  },
+  "editor": "Siti Nurhaliza",
+  "menit_baca": 4,
+  "tag_halaman": [
+    "libur nataru",
+    "rekayasa lalu lintas",
+    "transportasi",
+    "cuaca ekstrem"
+  ],
+  "lead": "Puncak arus libur akhir tahun diprediksi jatuh pada 24 Desember. Sejumlah titik penyempitan jalan dan simpul transportasi menjadi perhatian utama pengelola kawasan.",
+  "keterangan_foto": "SuasanaTerminal keberangkatan pada pagi hari menjelang libur panjang akhir tahun. (Ilustrasi)",
+  "kredit_foto": "Foto: dok. demo / Picsum",
+  "isi": [
+    {
+      "t": "p",
+      "v": "Menjelang pergantian tahun, mobilitas masyarakat diperkirakan meningkat tajam sejak akhir pekan terakhir Desember. Pengelola terminal dan stasiun menyiapkan skema penambahan perjalanan serta pengaturan alur penumpang agar penumpukan dapat diurai sebelum terjadi."
+    },
+    {
+      "t": "p",
+      "v": "Petugas di lapangan menyebut titik penyempitan jalan di beberapa ruas utama menjadi fokus pengawasan. Rekayasa lalu lintas bersifat situasional akan diterapkan menyesuaikan kepadatan, dengan prioritas pada jalur menuju kawasan wisata dan pusat perbelanjaan."
+    },
+    {
+      "t": "h2",
+      "v": "Titik-titik yang Perlu Diwaspadai"
+    },
+    {
+      "t": "p",
+      "v": "Simpul keluar-masuk kota, jembatan timbang yang beralih fungsi menjadi tempat istirahat, serta persimpangan menuju jalur tol menjadi lokasi yang rawan padat. Pengendara diimbau menyiapkan rute alternatif dan memantau informasi kepadatan secara berkala."
+    },
+    {
+      "t": "baca",
+      "id": 5
+    },
+    {
+      "t": "quote",
+      "v": "Kunci perjalanan aman saat libur panjang bukan pada kecepatan, melainkan pada persiapan: kondisi kendaraan, waktu berangkat, dan kesediaan menyesuaikan rute.",
+      "cite": "Pengamat transportasi (pernyataan ilustratif untuk demo)"
+    },
+    {
+      "t": "p",
+      "v": "Selain faktor kepadatan, cuaca menjadi variabel yang tidak bisa diabaikan. Hujan dengan intensitas sedang hingga lebat berpotensi menurunkan jarak pandang dan membuat permukaan jalan licin, terutama pada ruas yang melintasi perbukitan dan area terbuka."
+    },
+    {
+      "t": "h2",
+      "v": "Checklist Sebelum Berangkat"
+    },
+    {
+      "t": "p",
+      "v": "Periksa tekanan ban, rem, lampu, dan cairan pendingin mesin. Pastikan dokumen kendaraan serta identitas dibawa, dan siapkan perbekalan ringan termasuk air minum. Untuk perjalanan malam, jadwalkan istirahat berkala setiap dua hingga tiga jam."
+    },
+    {
+      "t": "img",
+      "seed": 910,
+      "cap": "Ilustrasi pemeriksaan kendaraan sebelum perjalanan jauh. (Foto demo)"
+    },
+    {
+      "t": "p",
+      "v": "Bagi yang menggunakan transportasi umum, datang lebih awal dari jadwal keberangkatan memberi ruang bila terjadi antrean pemeriksaan. Simpan tiket dalam bentuk digital yang mudah diakses dan catat nomor layanan pengaduan operator."
+    },
+    {
+      "t": "p",
+      "v": "Akhirnya, perjalanan yang nyaman adalah perjalanan yang memberi ruang bagi sesama pengguna jalan. Menahan diri dari bermanuver agresif dan memberi jarak aman jauh lebih berharga daripada mengejar waktu tiba beberapa menit lebih cepat."
+    }
+  ]
+}

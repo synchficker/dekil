@@ -1,0 +1,12 @@
+{
+  "situs": { "nama": "dekil.io", "url": "https://dekil.io", "bahasa": "id-ID" },
+  "repo": { "pemilik": "", "nama": "", "cabang": "main" },
+  "kiriman": {
+    "endpoint": "",
+    "surel": "",
+    "jenis": ["opini", "kolom", "gagasan"],
+    "min_karakter": 300,
+    "maks_karakter": 12000
+  },
+  "moderasi": { "kata_terlarang": [] }
+}

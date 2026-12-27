@@ -1,0 +1,224 @@
+[
+  {
+    "id": "dekilNews",
+    "nama": "dekilNews",
+    "warna": "#0368b1",
+    "deskripsi": "Kabar terbaru dari dalam dan luar negeri, dilaporkan cepat dan berimbang sepanjang hari.",
+    "subkanal": [
+      "Nasional",
+      "Daerah",
+      "Internasional",
+      "Hukum"
+    ],
+    "urutan": 1
+  },
+  {
+    "id": "dekilFinance",
+    "nama": "dekilFinance",
+    "warna": "#00875a",
+    "deskripsi": "Denyut ekonomi, pasar modal, nilai tukar, dan kebijakan yang memengaruhi dompet Anda.",
+    "subkanal": [
+      "Moneter",
+      "Bursa",
+      "Makro",
+      "Industri"
+    ],
+    "urutan": 2
+  },
+  {
+    "id": "dekilInet",
+    "nama": "dekilInet",
+    "warna": "#00a0e3",
+    "deskripsi": "Gadget, keamanan siber, sains, dan tren teknologi yang membentuk keseharian digital.",
+    "subkanal": [
+      "Gadget",
+      "Cyber Security",
+      "Sains",
+      "Startup"
+    ],
+    "urutan": 3
+  },
+  {
+    "id": "dekilHot",
+    "nama": "dekilHot",
+    "warna": "#e6007e",
+    "deskripsi": "Dunia hiburan, musik, film, dan gaya hidup selebritas terkini.",
+    "subkanal": [
+      "Musik",
+      "Seleb",
+      "Film",
+      "K-Pop"
+    ],
+    "urutan": 4
+  },
+  {
+    "id": "dekilSport",
+    "nama": "dekilSport",
+    "warna": "#f05a22",
+    "deskripsi": "Skor, klasemen, jadwal, dan analisis olahraga dari lapangan-lapangan dunia.",
+    "subkanal": [
+      "Sepakbola",
+      "MotoGP",
+      "Basket",
+      "Bulu Tangkis"
+    ],
+    "urutan": 5
+  },
+  {
+    "id": "Sepakbola",
+    "nama": "Sepakbola",
+    "warna": "#00a651",
+    "deskripsi": "Spesialis sepak bola: Timnas, liga domestik, hingga kompetisi antarbenua.",
+    "subkanal": [
+      "Timnas",
+      "Internasional",
+      "Liga Indonesia"
+    ],
+    "urutan": 6
+  },
+  {
+    "id": "dekilOto",
+    "nama": "dekilOto",
+    "warna": "#d1232a",
+    "deskripsi": "Mobil, motor, test drive, dan tips merawat kendaraan sebelum bepergian.",
+    "subkanal": [
+      "Mobil",
+      "Motor",
+      "Tips",
+      "Test Drive"
+    ],
+    "urutan": 7
+  },
+  {
+    "id": "dekilTravel",
+    "nama": "dekilTravel",
+    "warna": "#00aeef",
+    "deskripsi": "Inspirasi destinasi, tips perjalanan, dan kabar pariwisata Nusantara.",
+    "subkanal": [
+      "Destinasi",
+      "Tips Travel",
+      "Travel News"
+    ],
+    "urutan": 8
+  },
+  {
+    "id": "dekilFood",
+    "nama": "dekilFood",
+    "warna": "#f7941d",
+    "deskripsi": "Resep teruji, kabar kuliner, dan cerita di balik meja makan Indonesia.",
+    "subkanal": [
+      "Resep",
+      "Food News",
+      "Kuliner"
+    ],
+    "urutan": 9
+  },
+  {
+    "id": "dekilHealth",
+    "nama": "dekilHealth",
+    "warna": "#2bb673",
+    "deskripsi": "Hidup sehat, kebugaran, dan kesehatan mental dengan penjelasan yang mudah dipahami.",
+    "subkanal": [
+      "Healthy Life",
+      "Fitness",
+      "Kesehatan Mental"
+    ],
+    "urutan": 10
+  },
+  {
+    "id": "Wolipop",
+    "nama": "Wolipop",
+    "warna": "#a626aa",
+    "deskripsi": "Fashion, kecantikan, dan relasi — panduan gaya untuk perempuan modern.",
+    "subkanal": [
+      "Fashion",
+      "Beauty",
+      "Relationship"
+    ],
+    "urutan": 11
+  },
+  {
+    "id": "dekilX",
+    "nama": "dekilX",
+    "warna": "#6b7280",
+    "deskripsi": "Liputan panjang dan investigasi yang menelusuri persoalan sampai ke akarnya.",
+    "subkanal": [
+      "Liputan",
+      "Tokoh",
+      "Opini"
+    ],
+    "urutan": 12
+  },
+  {
+    "id": "20Dekil",
+    "nama": "20Dekil",
+    "warna": "#e11b22",
+    "deskripsi": "Video ringkas padat informasi, tuntas dalam hitungan menit.",
+    "subkanal": [
+      "Berita",
+      "Travel",
+      "Hiburan"
+    ],
+    "urutan": 13
+  },
+  {
+    "id": "dekilFoto",
+    "nama": "dekilFoto",
+    "warna": "#5b2d90",
+    "deskripsi": "Cerita visual: rangkaian foto pilihan dari peristiwa hari ini.",
+    "subkanal": [
+      "Foto Berita",
+      "Foto Sport",
+      "Foto Bisnis"
+    ],
+    "urutan": 14
+  },
+  {
+    "id": "dekilEdu",
+    "nama": "dekilEdu",
+    "warna": "#0072bc",
+    "deskripsi": "Kampus, beasiswa, dan dunia sekolah untuk pelajar serta orang tua.",
+    "subkanal": [
+      "Perguruan Tinggi",
+      "Beasiswa",
+      "Sekolah"
+    ],
+    "urutan": 15
+  },
+  {
+    "id": "dekilHikmah",
+    "nama": "dekilHikmah",
+    "warna": "#009639",
+    "deskripsi": "Ibadah, akhlak, dan kisah inspiratif yang menenangkan hati.",
+    "subkanal": [
+      "Ibadah",
+      "Akhlak",
+      "Kisah"
+    ],
+    "urutan": 16
+  },
+  {
+    "id": "dekilProperti",
+    "nama": "dekilProperti",
+    "warna": "#00838f",
+    "deskripsi": "Rumah subsidi, arsitektur, dan tips membeli hunian pertama.",
+    "subkanal": [
+      "Rumah Subsidi",
+      "Arsitektur",
+      "Tips Properti"
+    ],
+    "urutan": 17
+  },
+  {
+    "id": "dekilPop",
+    "nama": "dekilPop",
+    "warna": "#ff4f9a",
+    "deskripsi": "Yang sedang viral, tren anak muda, dan demam budaya populer.",
+    "subkanal": [
+      "Viral",
+      "Korea",
+      "Selebgram"
+    ],
+    "urutan": 18
+  }
+]

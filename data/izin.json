@@ -1,0 +1,18 @@
+[
+  { "id": "panel.akses", "nama": "Masuk ke Panel Admin", "kelompok": "Umum" },
+  { "id": "artikel.lihat.semua", "nama": "Melihat semua artikel termasuk draf", "kelompok": "Artikel" },
+  { "id": "artikel.buat", "nama": "Membuat artikel baru", "kelompok": "Artikel" },
+  { "id": "artikel.edit.sendiri", "nama": "Mengedit artikel milik sendiri", "kelompok": "Artikel" },
+  { "id": "artikel.edit.semua", "nama": "Mengedit artikel siapa pun", "kelompok": "Artikel" },
+  { "id": "artikel.terbitkan", "nama": "Menerbitkan dan mengarsipkan artikel", "kelompok": "Artikel" },
+  { "id": "artikel.hapus", "nama": "Menghapus artikel", "kelompok": "Artikel" },
+  { "id": "kiriman.lihat", "nama": "Melihat kiriman pembaca (opini, kolom, gagasan)", "kelompok": "Kiriman pembaca" },
+  { "id": "kiriman.moderasi", "nama": "Menyetujui atau menolak kiriman pembaca", "kelompok": "Kiriman pembaca" },
+  { "id": "komentar.moderasi", "nama": "Memoderasi komentar", "kelompok": "Moderasi" },
+  { "id": "kanal.kelola", "nama": "Mengelola kanal", "kelompok": "Struktur" },
+  { "id": "penulis.kelola", "nama": "Mengelola profil penulis", "kelompok": "Struktur" },
+  { "id": "pengguna.kelola", "nama": "Mengelola akun pengguna panel", "kelompok": "Pengguna" },
+  { "id": "peran.lihat", "nama": "Melihat daftar peran dan hak akses", "kelompok": "Pengguna" },
+  { "id": "pengaturan.ubah", "nama": "Mengubah pengaturan situs", "kelompok": "Sistem" },
+  { "id": "log.lihat", "nama": "Melihat riwayat perubahan", "kelompok": "Sistem" }
+]

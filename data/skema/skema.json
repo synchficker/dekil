@@ -1,0 +1,404 @@
+{
+  "artikel": {
+    "type": "object",
+    "required": [
+      "id",
+      "slug",
+      "judul",
+      "kanal",
+      "jenis",
+      "status",
+      "penulis",
+      "tag",
+      "ringkasan",
+      "tayang",
+      "seed"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 120
+      },
+      "judul": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 200
+      },
+      "kanal": {
+        "type": "string"
+      },
+      "subkanal": {
+        "type": "string"
+      },
+      "jenis": {
+        "enum": [
+          "berita",
+          "video",
+          "foto",
+          "opini",
+          "kolom",
+          "gagasan"
+        ]
+      },
+      "status": {
+        "enum": [
+          "draf",
+          "ditinjau",
+          "dijadwalkan",
+          "terbit",
+          "arsip"
+        ]
+      },
+      "penulis": {
+        "type": "string",
+        "minLength": 2
+      },
+      "editor": {
+        "type": "string"
+      },
+      "tag": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 12
+      },
+      "tag_halaman": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20
+      },
+      "ringkasan": {
+        "type": "string",
+        "maxLength": 400
+      },
+      "tayang": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+      },
+      "seed": {
+        "type": "integer"
+      },
+      "statistik": {
+        "type": "object"
+      },
+      "lencana": {
+        "type": "string"
+      },
+      "menit_baca": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "lead": {
+        "type": "string"
+      },
+      "keterangan_foto": {
+        "type": "string"
+      },
+      "kredit_foto": {
+        "type": "string"
+      },
+      "isi": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "t"
+          ],
+          "properties": {
+            "t": {
+              "enum": [
+                "p",
+                "h2",
+                "quote",
+                "baca",
+                "img"
+              ]
+            },
+            "v": {
+              "type": "string"
+            },
+            "cite": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "cap": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "sumber_kiriman": {
+        "type": "string"
+      }
+    }
+  },
+  "kanal": {
+    "type": "object",
+    "required": [
+      "id",
+      "nama",
+      "warna",
+      "deskripsi",
+      "subkanal",
+      "urutan"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]+$"
+      },
+      "nama": {
+        "type": "string"
+      },
+      "warna": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "deskripsi": {
+        "type": "string"
+      },
+      "subkanal": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "urutan": {
+        "type": "integer"
+      }
+    }
+  },
+  "penulis": {
+    "type": "object",
+    "required": [
+      "id",
+      "nama",
+      "peran"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "nama": {
+        "type": "string"
+      },
+      "peran": {
+        "type": "string"
+      },
+      "bio": {
+        "type": "string"
+      }
+    }
+  },
+  "peran": {
+    "type": "object",
+    "required": [
+      "id",
+      "nama",
+      "izin",
+      "lingkup_kanal",
+      "status_diizinkan"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "nama": {
+        "type": "string"
+      },
+      "deskripsi": {
+        "type": "string"
+      },
+      "izin": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "lingkup_kanal": {
+        "enum": [
+          "semua",
+          "ditugaskan"
+        ]
+      },
+      "jenis_diizinkan": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "status_diizinkan": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "draf",
+            "ditinjau",
+            "dijadwalkan",
+            "terbit",
+            "arsip"
+          ]
+        }
+      }
+    }
+  },
+  "pengguna": {
+    "type": "object",
+    "required": [
+      "id",
+      "nama",
+      "github",
+      "peran",
+      "kanal",
+      "aktif"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^u-[a-z0-9-]+$"
+      },
+      "nama": {
+        "type": "string",
+        "minLength": 2
+      },
+      "github": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+      },
+      "peran": {
+        "type": "string"
+      },
+      "kanal": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "aktif": {
+        "type": "boolean"
+      }
+    }
+  },
+  "kiriman": {
+    "type": "object",
+    "required": [
+      "id",
+      "jenis",
+      "judul",
+      "isi",
+      "nama",
+      "status",
+      "dikirim"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^k-[a-z0-9-]+$"
+      },
+      "jenis": {
+        "enum": [
+          "opini",
+          "kolom",
+          "gagasan"
+        ]
+      },
+      "judul": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 200
+      },
+      "isi": {
+        "type": "string",
+        "minLength": 50,
+        "maxLength": 20000
+      },
+      "nama": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 80
+      },
+      "surel": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "kanal": {
+        "type": "string"
+      },
+      "tag": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8
+      },
+      "status": {
+        "enum": [
+          "masuk",
+          "disetujui",
+          "ditolak"
+        ]
+      },
+      "dikirim": {
+        "type": "string"
+      },
+      "alasan": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "artikel_id": {
+        "type": "integer"
+      },
+      "ditinjau_oleh": {
+        "type": "string"
+      }
+    }
+  },
+  "izin": {
+    "type": "object",
+    "required": [
+      "id",
+      "nama",
+      "kelompok"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "nama": {
+        "type": "string"
+      },
+      "kelompok": {
+        "type": "string"
+      }
+    }
+  },
+  "pengaturan": {
+    "type": "object",
+    "required": [
+      "situs",
+      "repo",
+      "kiriman"
+    ]
+  }
+}
