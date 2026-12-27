@@ -31,7 +31,7 @@
     </div>
   </div>
   <section class="section">
-    <div class="section-head"><h2>Sedang Ramai Dibaca</h2><a class="see-all" href="terpopuler.html">Lihat peringkat</a></div>
+    <div class="section-head"><h2>Sedang Ramai Dibaca</h2><a class="see-all" href="terpopuler/">Lihat peringkat</a></div>
     <div class="reco-grid" id="nfReco"></div>
   </section>
 </main>
@@ -44,7 +44,7 @@
   const go = () => { const q = document.getElementById('nfQ').value.trim(); if (!q) { X.toast('Ketik kata kunci dulu ya.'); return; } X.saveRecent(q); location.href = D.cariUrl(q); };
   document.getElementById('nfBtn').addEventListener('click', go);
   document.getElementById('nfQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-  const links = [['Beranda', 'index.html'], ['Terpopuler', 'terpopuler.html'], ['Video', 'video.html'], ['Foto', 'foto.html'], ['Topik', 'topik.html'], ['Penulis', 'penulis.html'], ['Akun MPC', 'masuk.html'], ['Redaksi', 'halaman.html?p=redaksi']];
+  const links = [['Beranda', './'], ['Terpopuler', 'terpopuler/'], ['Video', 'video/'], ['Foto', 'foto/'], ['Topik', 'topik/'], ['Penulis', 'penulis/'], ['Akun MPC', 'masuk/'], ['Redaksi', 'halaman/?p=redaksi']];
   document.getElementById('nfLinks').innerHTML = links.map((l) => '<a class="chip" href="' + l[1] + '">' + l[0] + '</a>').join('');
   const pop = D.A.slice().sort((a, b) => b.w - a.w).slice(0, 6);
   document.getElementById('nfReco').innerHTML = pop.map((a) =>

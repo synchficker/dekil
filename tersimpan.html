@@ -12,10 +12,20 @@
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/stage.css"><link rel="stylesheet" href="css/simpan.css">
   <link rel="stylesheet" href="css/aksesibel.css">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.endsWith('/index.html')) {
+      location.replace(p.slice(0, -10) + location.search + location.hash);
+    } else if (p.endsWith('.html') && !p.endsWith('/404.html')) {
+      location.replace(p.slice(0, -5) + '/' + location.search + location.hash);
+    }
+  })();
+</script>
 </head>
 <body data-page="tersimpan">
 <main class="container page-wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Tersimpan</span></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">dekil.io</a><span class="sep">›</span><span>Tersimpan</span></nav>
   <h1 class="sv-title">Tersimpan</h1>
   <p class="sv-lead">Artikel, riwayat baca, video, dan pencarianmu. Semua data hanya tersimpan di browser ini.</p>
   <div class="sv-bar">

@@ -19,6 +19,16 @@
   <link rel="stylesheet" href="css/simpan.css">
   <link rel="stylesheet" href="css/aksesibel.css">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.endsWith('/index.html')) {
+      location.replace(p.slice(0, -10) + location.search + location.hash);
+    } else if (p.endsWith('.html') && !p.endsWith('/404.html')) {
+      location.replace(p.slice(0, -5) + '/' + location.search + location.hash);
+    }
+  })();
+</script>
 </head>
 <body>
 
@@ -69,7 +79,7 @@
 
   <header class="header" id="siteHeader">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <a href="./" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       <div class="header-right">
         <div class="header-datetime"><span id="dateNow"></span><span id="clockNow"></span></div>
         <a href="#" class="live-link" data-demo><span class="dot"></span> Live TV</a>
@@ -83,7 +93,7 @@
 
   <nav class="nav" id="mainNav">
     <div class="container nav-inner">
-      <a href="index.html" class="nav-logo" id="navLogo" aria-label="dekil.io — beranda" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <a href="./" class="nav-logo" id="navLogo" aria-label="dekil.io — beranda" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       <button class="nav-arrow" id="navPrev" aria-label="Geser kiri"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="nav-list" id="navList"></div>
       <button class="nav-arrow" id="navNext" aria-label="Geser kanan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -91,7 +101,7 @@
   </nav>
 
   <main class="container page-wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">dekil.io</a><span class="sep">›</span><span>Terpopuler</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">dekil.io</a><span class="sep">›</span><span>Terpopuler</span></nav>
 
     <section class="hub-band">
       <div class="hub-band-inner">
@@ -195,11 +205,11 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+        <a href="./" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       </div>
-      <div class="footer-col"><h4>Kategori</h4><a href="kanal.html?ch=dekilNews">dekilNews</a><a href="kanal.html?ch=dekilFinance">dekilFinance</a><a href="kanal.html?ch=dekilHot">dekilHot</a><a href="kanal.html?ch=dekilInet">dekilInet</a></div>
-      <div class="footer-col"><h4>Peringkat</h4><a href="terpopuler.html?tab=pop">Terpopuler</a><a href="terpopuler.html?tab=read">Paling Banyak Dibaca</a><a href="terpopuler.html?tab=comment">Komentar Terbanyak</a></div>
-      <div class="footer-col"><h4>Jelajah</h4><a href="kanal.html?ch=dekilNews">Indeks Berita</a><a href="cari.html">Pencarian</a><a href="index.html">Beranda</a></div>
+      <div class="footer-col"><h4>Kategori</h4><a href="kanal/?ch=dekilNews">dekilNews</a><a href="kanal/?ch=dekilFinance">dekilFinance</a><a href="kanal/?ch=dekilHot">dekilHot</a><a href="kanal/?ch=dekilInet">dekilInet</a></div>
+      <div class="footer-col"><h4>Peringkat</h4><a href="terpopuler/?tab=pop">Terpopuler</a><a href="terpopuler/?tab=read">Paling Banyak Dibaca</a><a href="terpopuler/?tab=comment">Komentar Terbanyak</a></div>
+      <div class="footer-col"><h4>Jelajah</h4><a href="kanal/?ch=dekilNews">Indeks Berita</a><a href="cari/">Pencarian</a><a href="./">Beranda</a></div>
     </div>
     <div class="footer-bottom">
       <div class="container">
@@ -217,7 +227,7 @@
     </div>
     <div class="drawer-body">
       <h4>dekil.io</h4>
-      <div class="drawer-links"><a href="index.html">Beranda</a><a href="terpopuler.html">Terpopuler</a><a href="cari.html">Pencarian</a><a href="#" data-demo>Live TV</a></div>
+      <div class="drawer-links"><a href="./">Beranda</a><a href="terpopuler/">Terpopuler</a><a href="cari/">Pencarian</a><a href="#" data-demo>Live TV</a></div>
       <h4>Kategori Berita</h4>
       <div class="drawer-links two" id="drawerChannels"></div>
       <h4>Daerah</h4>

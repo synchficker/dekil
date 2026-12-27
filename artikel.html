@@ -15,6 +15,16 @@
   <link rel="stylesheet" href="css/baca.css">
   <link rel="stylesheet" href="css/aksesibel.css">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.endsWith('/index.html')) {
+      location.replace(p.slice(0, -10) + location.search + location.hash);
+    } else if (p.endsWith('.html') && !p.endsWith('/404.html')) {
+      location.replace(p.slice(0, -5) + '/' + location.search + location.hash);
+    }
+  })();
+</script>
 </head>
 <body>
 
@@ -70,7 +80,7 @@
   <!-- ===== BARIS LOGO ===== -->
   <header class="header" id="siteHeader">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <a href="./" class="logo" aria-label="dekil.io — beranda"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       <div class="header-right">
         <div class="header-datetime"><span id="dateNow"></span><span id="clockNow"></span></div>
         <a href="#" class="live-link" data-demo><span class="dot"></span> Live TV</a>
@@ -86,7 +96,7 @@
   <!-- ===== NAV KANAL ===== -->
   <nav class="nav" id="mainNav">
     <div class="container nav-inner">
-      <a href="index.html" class="nav-logo" id="navLogo" aria-label="dekil.io — beranda" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+      <a href="./" class="nav-logo" id="navLogo" aria-label="dekil.io — beranda" aria-hidden="true" tabindex="-1"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
       <button class="nav-arrow" id="navPrev" aria-label="Geser kiri"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="nav-list" id="navList"></div>
       <button class="nav-arrow" id="navNext" aria-label="Geser kanan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -185,7 +195,7 @@
         <div class="widget">
           <h3 class="widget-title">Berita Terpopuler</h3>
           <div id="popularList"></div>
-          <a href="index.html" class="see-all block">Lihat Selengkapnya</a>
+          <a href="./" class="see-all block">Lihat Selengkapnya</a>
         </div>
         <div class="widget">
           <h3 class="widget-title">Komentar Terbanyak</h3>
@@ -201,7 +211,7 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
+        <a href="./" class="logo"><span class="logo-dekil">dekil</span><span class="logo-com">.io</span></a>
         <div class="socials">
           <a href="#" data-demo aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></a>
           <a href="#" data-demo aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg></a>
@@ -230,7 +240,7 @@
     </div>
     <div class="drawer-body">
       <h4>dekil.io</h4>
-      <div class="drawer-links"><a href="index.html">Beranda</a><a href="#" data-demo>Terpopuler</a><a href="#" data-demo>Live TV</a><a href="#" data-demo>Kirim Tulisan</a></div>
+      <div class="drawer-links"><a href="./">Beranda</a><a href="#" data-demo>Terpopuler</a><a href="#" data-demo>Live TV</a><a href="#" data-demo>Kirim Tulisan</a></div>
       <h4>Kategori Berita</h4>
       <div class="drawer-links two" id="drawerChannels"></div>
       <h4>Daerah</h4>

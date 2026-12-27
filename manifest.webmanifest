@@ -2,7 +2,7 @@
   "name": "dekil.io",
   "short_name": "dekil.io",
   "description": "Portal berita terbaru dan terpercaya.",
-  "start_url": "index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -38,26 +38,26 @@
   "shortcuts": [
     {
       "name": "Terpopuler",
-      "url": "terpopuler.html"
+      "url": "terpopuler/"
     },
     {
       "name": "Video",
-      "url": "video.html"
+      "url": "video/"
     },
     {
       "name": "Foto",
-      "url": "foto.html"
+      "url": "foto/"
     },
     {
       "name": "Cari berita",
-      "url": "cari.html"
+      "url": "cari/"
     },
     {
       "name": "Tersimpan",
-      "url": "tersimpan.html"
+      "url": "tersimpan/"
     }
   ],
-  "id": "./index.html",
+  "id": "./",
   "categories": [
     "news"
   ]
